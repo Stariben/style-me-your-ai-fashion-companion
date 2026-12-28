@@ -88,7 +88,31 @@ export default async function (req: Request) {
       // Rejecting or resetting also revokes any existing key
       const patch: any = { approval_status: status };
       if (status !== 'approved') Object.assign(patch, { api_key_hash: '', api_key_prefix: '', key_created_at: '' });
+      const target = await db.Brand.get(body.brandId).catch(() => null);
+      if (!target) return Response.json({ error: 'Marque introuvable' }, { status: 404 });
       await db.Brand.update(body.brandId, patch);
+      // Tell the brand owner the outcome (a failed email must not block the decision)
+      if (status !== 'pending' && target.approval_status !== status) {
+        try {
+          const owners = await db.User.filter({ id: target.owner_id });
+          const owner = owners[0];
+          if (owner?.email) {
+            const name = String(target.name).replace(/[\r\n<>]/g, ' ').slice(0, 100);
+            const approved = status === 'approved';
+            await base44.asServiceRole.integrations.Core.SendEmail({
+              to: owner.email,
+              subject: approved ? `[StyleMe] Votre marque ${name} a été validée` : `[StyleMe] Votre demande pour ${name} a été refusée`,
+              body: approved
+                ? `Bonne nouvelle : votre marque "${name}" a été validée.\n\nVous pouvez maintenant générer votre clé API depuis l'onglet « Clés API » de l'Espace marques : https://styleia.app/brand\n\nL'équipe StyleMe`
+                : `Votre demande d'accès à l'API pour la marque "${name}" n'a pas été acceptée et l'accès à l'API est désactivé.\n\nPour plus d'informations, contactez-nous depuis la page Contact : https://styleia.app/contact\n\nL'équipe StyleMe`,
+              from_name: 'StyleMe',
+              category: 'transactional',
+            });
+          }
+        } catch (e) {
+          console.error('brand owner notification failed:', e.message);
+        }
+      }
       return Response.json({ ok: true });
     }
 
