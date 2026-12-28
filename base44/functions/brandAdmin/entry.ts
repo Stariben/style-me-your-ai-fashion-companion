@@ -99,9 +99,25 @@ export default async function (req: Request) {
       const name = String(body.name || '').trim().slice(0, 80);
       if (!name) return Response.json({ error: 'Le nom de la marque est requis' }, { status: 400 });
       const retention = Math.min(365, Math.max(1, Math.round(Number(body.retentionDays) || 30)));
+      const isNew = !brand;
       brand = brand
         ? await db.Brand.update(brand.id, { name, retention_days: retention })
-        : await db.Brand.create({ owner_id: user.id, name, platform: 'shopify', retention_days: retention });
+        : await db.Brand.create({ owner_id: user.id, name, platform: 'shopify', retention_days: retention, approval_status: 'pending' });
+      if (isNew) {
+        // Notify admins that a new brand awaits approval (a failed email must not block the creation)
+        try {
+          const admins = await db.User.filter({ role: 'admin' });
+          const safe = (s: string) => String(s).replace(/[\r\n<>]/g, ' ').slice(0, 100);
+          await Promise.all(admins.map((a: any) => base44.asServiceRole.integrations.Core.SendEmail({
+            to: a.email,
+            subject: `[StyleMe] Nouvelle marque à valider : ${safe(name)}`,
+            body: `Une nouvelle marque attend votre validation.\n\nMarque : ${safe(name)}\nCompte : ${safe(user.email)}\n\nValidez ou refusez-la depuis l'Espace marques : https://styleia.app/brand`,
+            from_name: 'StyleMe',
+          })));
+        } catch (e) {
+          console.error('admin notification failed:', e.message);
+        }
+      }
       return Response.json({ brand: publicBrand(brand) });
     }
 
