@@ -7,6 +7,8 @@ import BrandCatalogStep from '@/components/brand/BrandCatalogStep';
 import BrandKeysStep from '@/components/brand/BrandKeysStep';
 import BrandJobsStep from '@/components/brand/BrandJobsStep';
 import BrandDocs from '@/components/brand/BrandDocs';
+import BrandAdminPanel from '@/components/brand/BrandAdminPanel';
+import { base44 } from '@/api/base44Client';
 
 export default function BrandDashboard() {
   const qc = useQueryClient();
@@ -16,6 +18,7 @@ export default function BrandDashboard() {
       try { return await brandAdmin('get'); } catch (e) { return { brand: null }; }
     },
   });
+  const { data: me } = useQuery({ queryKey: ['me'], queryFn: () => base44.auth.me() });
   const refresh = () => qc.invalidateQueries({ queryKey: ['brand'] });
   const brand = data?.brand;
 
@@ -26,6 +29,13 @@ export default function BrandDashboard() {
           Espace <span className="bg-gradient-to-r from-primary to-aurora-pink bg-clip-text text-transparent">marques</span>
         </h1>
         <p className="text-sm text-muted-foreground mt-2 mb-8">Proposez l'essayage virtuel de vos articles à vos propres clients.</p>
+
+        {me?.role === 'admin' && (
+          <div className="mb-10">
+            <h2 className="text-lg font-bold mb-3">Validation des marques (admin)</h2>
+            <BrandAdminPanel />
+          </div>
+        )}
 
         {isLoading && <div className="w-8 h-8 border-4 border-muted border-t-primary rounded-full animate-spin mx-auto" />}
         {!isLoading && !brand && !error && <BrandSetupForm brand={null} onSaved={refresh} />}

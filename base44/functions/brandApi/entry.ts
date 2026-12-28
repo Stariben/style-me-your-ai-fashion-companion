@@ -28,6 +28,7 @@ export default async function (req: Request) {
     const found = await db.Brand.filter({ api_key_hash: await sha256(auth) }, { limit: 1 });
     const brand = found.items[0];
     if (!brand) return Response.json({ error: 'Clé API manquante ou invalide' }, { status: 401 });
+    if (brand.approval_status !== 'approved') return Response.json({ error: 'Compte marque non validé' }, { status: 403 });
 
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== 'object') return Response.json({ error: 'Corps JSON invalide' }, { status: 400 });

@@ -70,6 +70,11 @@
     "key_created_at": {
       "type": "string",
       "title": "API key created (ISO)"
+    },
+    "approval_status": {
+      "type": "string",
+      "title": "Admin approval status (pending/approved/rejected)",
+      "default": "pending"
     }
   },
   "required": [

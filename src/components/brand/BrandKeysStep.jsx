@@ -22,6 +22,20 @@ export default function BrandKeysStep({ brand, usage, onChange }) {
   };
   const pct = Math.min(100, Math.round((usage.used / Math.max(1, usage.quota)) * 100));
 
+  if (brand.approval_status !== 'approved') {
+    const rejected = brand.approval_status === 'rejected';
+    return (
+      <div className="glass rounded-2xl p-5 bg-card/60 space-y-2">
+        <p className="font-bold">{rejected ? 'Demande refusée' : 'Validation en attente'}</p>
+        <p className="text-sm text-muted-foreground">
+          {rejected
+            ? 'Votre accès à l\'API n\'a pas été accordé. Contactez-nous pour plus d\'informations.'
+            : 'Un administrateur doit valider votre espace marque avant que vous puissiez générer une clé API. Vous pourrez la créer ici dès que ce sera fait.'}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <div className="glass rounded-2xl p-5 bg-card/60 space-y-3">

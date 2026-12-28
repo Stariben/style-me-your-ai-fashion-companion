@@ -68,6 +68,30 @@ export default async function (req: Request) {
     const body = await req.json();
     const action = body.action;
 
+    // ----- Validation administrateur (réservé aux admins) -----
+    if (action === 'adminList' || action === 'adminSetApproval') {
+      if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+      if (action === 'adminList') {
+        const r = await db.Brand.list('-created_date', 100);
+        const items = Array.isArray(r) ? r : r.items;
+        return Response.json({
+          brands: items.map((b: any) => ({
+            id: b.id, name: b.name, shop_domain: b.shop_domain || '', product_count: b.product_count || 0,
+            approval_status: b.approval_status || 'pending', has_key: !!b.api_key_hash, created_date: b.created_date,
+          })),
+        });
+      }
+      const status = body.status;
+      if (typeof body.brandId !== 'string' || !['approved', 'rejected', 'pending'].includes(status)) {
+        return Response.json({ error: 'Paramètres invalides' }, { status: 400 });
+      }
+      // Rejecting or resetting also revokes any existing key
+      const patch: any = { approval_status: status };
+      if (status !== 'approved') Object.assign(patch, { api_key_hash: '', api_key_prefix: '', key_created_at: '' });
+      await db.Brand.update(body.brandId, patch);
+      return Response.json({ ok: true });
+    }
+
     const found = await db.Brand.filter({ owner_id: user.id }, { limit: 1 });
     let brand = found.items[0] || null;
 
@@ -121,6 +145,9 @@ export default async function (req: Request) {
     }
 
     if (action === 'rotateKey') {
+      if (brand.approval_status !== 'approved') {
+        return Response.json({ error: 'Votre espace marque doit être validé par un administrateur avant de générer une clé' }, { status: 403 });
+      }
       const apiKey = newApiKey();
       await db.Brand.update(brand.id, {
         api_key_hash: await sha256(apiKey), api_key_prefix: apiKey.slice(0, 12), key_created_at: new Date().toISOString(),
