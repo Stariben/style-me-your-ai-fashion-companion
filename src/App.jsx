@@ -6,21 +6,15 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import LoginRedirect from '@/components/LoginRedirect';
 import { NavigationProvider } from '@/lib/NavigationContext';
 import PageNotFound from './lib/PageNotFound';
-import Home from './pages/Home';
-import Analyze from './pages/Analyze';
+import BrandLanding from './pages/BrandLanding';
 import AccountSettings from './pages/AccountSettings';
-import History from './pages/History.jsx';
 import BrandDashboard from './pages/BrandDashboard';
 import PrivacyPolicy from './pages/PrivacyPolicy';
-import About from './pages/About';
 import Contact from './pages/Contact';
-import FashionTips from './pages/FashionTips';
 import TermsAndConditions from './pages/TermsAndConditions';
 import LegalNotice from './pages/LegalNotice';
-import ExampleResult from './pages/ExampleResult';
-import BottomNav from './components/BottomNav';
 import PageTransition from './components/PageTransition';
-import MobileHeader from './components/MobileHeader';
+import PortalNav from './components/PortalNav';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -30,7 +24,6 @@ import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import { LangProvider } from '@/lib/i18n';
 import LanguagePicker from '@/components/LanguagePicker';
-import { CameraProvider } from '@/lib/CameraContext';
 import TermsConsentModal from '@/components/TermsConsentModal';
 import EmbedTryOn from './pages/EmbedTryOn';
 // Add page imports here
@@ -60,7 +53,7 @@ const AuthenticatedApp = () => {
   return (
     <NavigationProvider>
       <div className="aurora min-h-screen overflow-x-clip">
-      <LanguagePicker />
+      {window.location.pathname !== '/' && <LanguagePicker />}
       {isAuthenticated && user && window.location.pathname !== '/' && <TermsConsentModal userId={user.id} />}
       <AnimatePresence mode="wait" initial={false}>
         <Routes key={window.location.pathname}>
@@ -70,30 +63,24 @@ const AuthenticatedApp = () => {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
 
-          {/* Home — public landing page */}
-          <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+          {/* Home — public B2B landing page */}
+          <Route path="/" element={<PageTransition><BrandLanding /></PageTransition>} />
 
           {/* Public support pages */}
           <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><TermsAndConditions /></PageTransition>} />
           <Route path="/legal" element={<PageTransition><LegalNotice /></PageTransition>} />
-          <Route path="/about" element={<PageTransition><About /></PageTransition>} />
           <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
-          <Route path="/fashion-tips" element={<PageTransition><FashionTips /></PageTransition>} />
-          <Route path="/example" element={<PageTransition><ExampleResult /></PageTransition>} />
 
           {/* Protected routes */}
           <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
-            <Route path="/analyze" element={<PageTransition><MobileHeader /><Analyze /></PageTransition>} />
-            <Route path="/account" element={<PageTransition><MobileHeader /><AccountSettings /></PageTransition>} />
-            <Route path="/history" element={<PageTransition><MobileHeader /><History /></PageTransition>} />
-            <Route path="/brand" element={<PageTransition><MobileHeader /><BrandDashboard /></PageTransition>} />
+            <Route path="/account" element={<PageTransition><PortalNav /><AccountSettings /></PageTransition>} />
+            <Route path="/brand" element={<PageTransition><PortalNav /><BrandDashboard /></PageTransition>} />
           </Route>
 
           <Route path="*" element={<PageNotFound />} />
         </Routes>
       </AnimatePresence>
-      <BottomNav />
       </div>
     </NavigationProvider>
   );
@@ -115,7 +102,6 @@ function App() {
 
   return (
     <LangProvider>
-      <CameraProvider>
       <AuthProvider>
         <QueryClientProvider client={queryClientInstance}>
           <Router>
@@ -124,7 +110,6 @@ function App() {
           <Toaster />
         </QueryClientProvider>
       </AuthProvider>
-      </CameraProvider>
     </LangProvider>
   )
 }

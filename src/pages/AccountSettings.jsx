@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { UserCircle, LogOut, Clock, Shield, Mail, CheckCircle2, X, ChevronRight, Store } from 'lucide-react';
+import { UserCircle, LogOut, Shield, Mail, CheckCircle2, X, ChevronRight, Store } from 'lucide-react';
 import useBrandAccess from '@/hooks/useBrandAccess';
 import { useLang } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
@@ -48,7 +48,6 @@ export default function AccountSettings() {
   const menuItems = [
     ...(hasBrandAccess ? [{ icon: Store, label: brandLabels[lang] || brandLabels.fr, onClick: () => navigate('/brand') }] : []),
     { icon: Shield, label: t('privacyPolicy'), onClick: () => navigate('/privacy') },
-    { icon: Clock, label: t('analysisHistory'), onClick: () => navigate('/history') },
     { icon: Mail, label: t('contactUs'), onClick: () => setShowContactForm(true) },
     { icon: LogOut, label: t('logOut'), onClick: handleLogout },
   ];

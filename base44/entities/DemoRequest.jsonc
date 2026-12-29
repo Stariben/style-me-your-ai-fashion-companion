@@ -1,0 +1,66 @@
+{
+  "name": "DemoRequest",
+  "type": "object",
+  "properties": {
+    "brand_name": {
+      "type": "string",
+      "title": "Brand name"
+    },
+    "contact_name": {
+      "type": "string",
+      "title": "Contact name"
+    },
+    "email": {
+      "type": "string",
+      "title": "Work email"
+    },
+    "website": {
+      "type": "string",
+      "title": "Store website"
+    },
+    "platform": {
+      "type": "string",
+      "title": "Platform",
+      "enum": [
+        "shopify",
+        "other"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "shopify"
+    },
+    "message": {
+      "type": "string",
+      "title": "Message"
+    }
+  },
+  "required": [
+    "brand_name",
+    "contact_name",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

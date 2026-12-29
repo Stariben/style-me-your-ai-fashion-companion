@@ -1,7 +1,7 @@
 {
-  "name": "StyleMe – Ton coach style IA",
+  "name": "StyleMe – Essayage virtuel pour les marques",
   "short_name": "StyleMe",
-  "description": "L'ami stylo qui te dit franchement si ta tenue te va. Score IA + conseils.",
+  "description": "Le widget d'essayage virtuel pour les boutiques des marques de mode.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f5f2",

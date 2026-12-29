@@ -10,6 +10,7 @@ import BrandDocs from '@/components/brand/BrandDocs';
 import BrandWidgetStep from '@/components/brand/BrandWidgetStep';
 import BrandAdminPanel from '@/components/brand/BrandAdminPanel';
 import BrandInviteOnly from '@/components/brand/BrandInviteOnly';
+import BrandDemoRequests from '@/components/brand/BrandDemoRequests';
 import { useAuth } from '@/lib/AuthContext';
 
 export default function BrandDashboard() {
@@ -38,6 +39,8 @@ export default function BrandDashboard() {
           <div className="mb-10">
             <h2 className="mb-3 font-display text-lg font-semibold text-foreground">Validation des marques (admin)</h2>
             <BrandAdminPanel />
+            <h2 className="mb-3 mt-8 font-display text-lg font-semibold text-foreground">Demandes de démo</h2>
+            <BrandDemoRequests />
           </div>
         )}
 
