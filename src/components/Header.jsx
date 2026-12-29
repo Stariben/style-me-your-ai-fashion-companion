@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Download, Share, X } from 'lucide-react';
+import { Download, Share, X, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLang } from '@/lib/i18n';
 import { useNavigate } from 'react-router-dom';
@@ -107,10 +107,10 @@ export function InstallPWAButton() {
           onClick={() => setShowIOSModal(true)}
           variant="outline"
           size="sm"
-          className="gap-2 rounded-full"
+          className="gap-2 rounded-full border-white/12 bg-white/[0.05] text-foreground hover:border-white/25 hover:bg-white/10"
         >
           <Download className="h-4 w-4" />
-          <span>Installer</span>
+          <span className="hidden sm:inline">Installer</span>
         </Button>
         {showIOSModal && <IOSInstallModal onClose={() => setShowIOSModal(false)} lang={lang || 'fr'} />}
       </>
@@ -120,7 +120,7 @@ export function InstallPWAButton() {
   if (!showAndroidButton) return null;
 
   return (
-    <Button onClick={handleAndroidInstall} variant="outline" size="sm" className="gap-2 rounded-full">
+    <Button onClick={handleAndroidInstall} variant="outline" size="sm" className="gap-2 rounded-full border-white/12 bg-white/[0.05] text-foreground hover:border-white/25 hover:bg-white/10">
       <Download className="h-4 w-4" />
       <span className="hidden sm:inline">Installer</span>
     </Button>
@@ -135,50 +135,92 @@ const scrollToSection = (id) => {
 export default function Header() {
   const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   const navigate = useNavigate();
   const handleLogin = () => navigate('/login');
 
+  const NAV = [
+    { label: t('footerFeatures'), id: 'section-why' },
+    { label: t('footerHowItWorks'), id: 'section-how' },
+    { label: t('headerPricing'), id: 'section-pricing' },
+    { label: t('footerFaq'), id: 'section-faq' },
+  ];
+
+  const goTo = (id) => {
+    setMenuOpen(false);
+    scrollToSection(id);
+  };
+
   return (
-    <header className={`sticky top-0 z-40 px-5 md:px-10 transition-all duration-300 ${scrolled ? 'bg-background/80 backdrop-blur-xl' : 'bg-transparent'}`}>
-      <div className="aurora-rise max-w-[1440px] mx-auto h-20 md:h-[104px] flex items-center justify-between gap-4 border-b border-white/[0.09]">
-        {/* Brand */}
-        <div className="flex items-center gap-3.5">
-          <div className="h-10 w-10 md:h-[42px] md:w-[42px] rounded-[14px] overflow-hidden shrink-0 shadow-[0_0_30px_rgba(140,66,215,0.47)]">
-            <img src="/icons/icon-192.png" alt="StyleMe" className="w-full h-full object-cover" />
+    <header className="sticky top-0 z-40 px-4 pt-3 md:px-8 md:pt-5">
+      <div
+        className={`aurora-rise mx-auto max-w-[1280px] rounded-2xl transition-all duration-300 ${
+          scrolled || menuOpen ? 'dock px-4 md:px-5' : 'border border-transparent px-2 md:px-3'
+        }`}
+      >
+        <div className="flex h-16 items-center justify-between gap-4 md:h-[70px]">
+          {/* Brand */}
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[13px] ring-1 ring-white/20">
+              <img src="/icons/icon-192.png" alt="StyleMe" className="h-full w-full object-cover" />
+            </div>
+            <span className="font-display text-[21px] font-bold text-foreground">
+              Style<span className="gradient-text">Me</span>
+            </span>
+          </button>
+
+          {/* Nav */}
+          <nav className="hidden items-center gap-1 md:flex">
+            {NAV.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => goTo(item.id)}
+                className="min-h-0 rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:bg-white/[0.06] hover:text-foreground"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-2">
+            <InstallPWAButton />
+            <button onClick={handleLogin} className="login-aurora !px-4 !py-2.5 !text-sm">
+              {t('loginBtn')}
+            </button>
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Menu"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-foreground md:hidden"
+            >
+              {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+            </button>
           </div>
-          <span className="text-2xl font-extrabold tracking-[-0.04em] text-foreground">StyleMe</span>
         </div>
 
-        {/* Nav */}
-        <nav className="hidden md:flex items-center gap-[42px] text-base text-[#c4bfd1]">
-          {[
-            { label: t('footerFeatures'), id: 'section-why' },
-            { label: t('footerHowItWorks'), id: 'section-how' },
-            { label: t('headerPricing'), id: 'section-pricing' },
-            { label: t('footerFaq'), id: 'section-faq' },
-          ].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className="hover:text-white transition-colors duration-200 min-h-0 font-semibold text-base"
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        {/* Actions */}
-        <div className="flex items-center gap-2">
-          <InstallPWAButton />
-          <button onClick={handleLogin} className="login-aurora">
-            {t('loginBtn')}
-          </button>
+        {/* Mobile menu */}
+        <div
+          className={`overflow-hidden transition-all duration-300 md:hidden ${
+            menuOpen ? 'max-h-72 pb-4 opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className="grid gap-1 border-t border-white/10 pt-3">
+            {NAV.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => goTo(item.id)}
+                className="min-h-0 rounded-xl px-3 py-3 text-left text-sm font-semibold text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </header>

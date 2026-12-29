@@ -11,24 +11,25 @@ export default function CTASection({ onStartAnalysis }) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="mx-auto mt-6 max-w-[1440px]"
+        className="mx-auto mt-6 max-w-[1280px]"
       >
-        <div className="relative overflow-hidden rounded-[28px] border border-white/[0.12] bg-gradient-to-br from-white/[0.07] to-white/[0.02] px-8 py-14 text-center shadow-[0_20px_60px_rgba(0,0,0,0.33)] md:px-12">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_130%,rgba(140,66,215,0.33),transparent_65%)]" />
+        <div className="relative overflow-hidden rounded-[32px] border border-white/12 bg-gradient-to-br from-white/[0.08] to-white/[0.02] px-6 py-14 text-center shadow-[0_40px_100px_-50px_rgba(140,66,215,0.9)] md:px-12 md:py-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_125%,rgba(140,66,215,0.45),transparent_62%)]" />
+          <div className="pointer-events-none absolute -left-24 top-0 h-64 w-64 rounded-full bg-aurora-pink/20 blur-[100px]" />
           <div className="relative z-10">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/80">
-              <Sparkles className="h-3 w-3" />
+            <span className="eyebrow mb-6">
+              <Sparkles className="h-3 w-3 text-aurora-pink" />
               StyleMe AI
-            </div>
-            <h2 className="mb-4 text-[2.2rem] font-extrabold leading-[1.15] tracking-[-0.04em] md:text-[2.6rem]">
+            </span>
+            <h2 className="font-display mx-auto mb-4 max-w-2xl text-[2rem] font-bold leading-[1.08] text-foreground md:text-[2.9rem]">
               {t('ctaTitle')}
             </h2>
-            <p className="mx-auto mb-8 max-w-lg text-base leading-relaxed text-muted-foreground md:text-xl">
+            <p className="mx-auto mb-9 max-w-lg text-[15px] leading-relaxed text-muted-foreground md:text-lg">
               {t('ctaSubtitle')}
             </p>
-            <button onClick={onStartAnalysis} className="btn-aurora">
+            <button onClick={onStartAnalysis} className="btn-aurora group">
               {t('ctaButton')}
-              <span className="text-[22px]">→</span>
+              <span className="text-[20px] transition-transform duration-300 group-hover:translate-x-1">→</span>
             </button>
           </div>
         </div>

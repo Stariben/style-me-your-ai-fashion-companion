@@ -6,6 +6,7 @@ import { useLang } from '@/lib/i18n';
 import { useCamera } from '@/lib/CameraContext';
 import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { motion } from 'framer-motion';
 
 export default function BottomNav() {
   const { pathname } = useLocation();
@@ -30,18 +31,34 @@ export default function BottomNav() {
   if (!tabs.some((tab) => tab.path === pathname)) return null;
 
   return createPortal(
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-background/50 backdrop-blur-xl border-t border-white/10 md:left-1/2 md:right-auto md:bottom-4 md:w-[460px] md:-translate-x-1/2 md:rounded-2xl md:border shadow-[0_-8px_30px_rgba(0,0,0,0.3)] flex"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <nav
+      className="dock fixed bottom-0 left-0 right-0 z-40 flex rounded-t-[22px] md:bottom-5 md:left-1/2 md:right-auto md:w-[430px] md:-translate-x-1/2 md:rounded-2xl"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+    >
       {tabs.map(({ path, label, icon: Icon }) => {
         const active = pathname === path;
         return (
           <button
             key={path}
             onClick={() => navigate(path, { replace: active })}
-            className="flex-1 flex flex-col items-center justify-center py-3 gap-1 transition-colors"
+            className="relative flex flex-1 flex-col items-center justify-center gap-1 py-2.5"
           >
-            <Icon className={`h-5 w-5 transition-colors ${active ? 'text-primary' : 'text-muted-foreground'}`} />
-            <span className={`text-[10px] font-medium transition-colors ${active ? 'text-primary' : 'text-muted-foreground'}`}>
+            {active && (
+              <motion.span
+                layoutId="nav-active"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute inset-x-2 inset-y-1.5 rounded-xl border border-white/10 bg-gradient-to-b from-primary/30 to-aurora-pink/10"
+              />
+            )}
+            <Icon
+              className={`relative h-[19px] w-[19px] transition-colors ${active ? 'text-white' : 'text-muted-foreground'}`}
+              strokeWidth={active ? 2.4 : 2}
+            />
+            <span
+              className={`relative text-[10px] font-semibold tracking-tight transition-colors ${
+                active ? 'text-white' : 'text-muted-foreground'
+              }`}
+            >
               {label}
             </span>
           </button>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import AuroraSection from '@/components/home/AuroraSection';
 
@@ -20,7 +20,7 @@ export default function FAQSection() {
 
   return (
     <AuroraSection id="section-faq" title={t('faqTitle')} subtitle={t('faqSubtitle')}>
-      <div className="mx-auto max-w-4xl space-y-2 md:space-y-3">
+      <div className="mx-auto max-w-3xl space-y-2.5">
         {FAQ_KEYS.map(({ qKey, aKey }, i) => {
           const isOpen = open === i;
           return (
@@ -29,17 +29,25 @@ export default function FAQSection() {
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-20px' }}
-              transition={{ delay: i * 0.06 }}
-              className="glass overflow-hidden rounded-2xl bg-white/[0.04]"
+              transition={{ delay: i * 0.05 }}
+              className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
+                isOpen
+                  ? 'border-primary/35 bg-white/[0.06]'
+                  : 'border-white/[0.08] bg-white/[0.03] hover:border-white/20'
+              }`}
             >
               <button
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left md:px-8 md:py-6"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left md:px-6 md:py-5"
               >
-                <span className="text-[15px] font-semibold leading-snug md:text-lg">{t(qKey)}</span>
-                <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 md:h-6 md:w-6 ${isOpen ? 'rotate-180' : ''}`}
-                />
+                <span className="text-[15px] font-semibold leading-snug text-foreground md:text-base">{t(qKey)}</span>
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                    isOpen ? 'rotate-45 border-primary/50 bg-primary/25 text-white' : 'border-white/12 text-muted-foreground'
+                  }`}
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </span>
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (
@@ -48,10 +56,10 @@ export default function FAQSection() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: 'easeInOut' }}
+                    transition={{ duration: 0.24, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <p className="px-5 pb-4 text-[14px] leading-relaxed text-muted-foreground md:px-8 md:pb-6 md:text-base">
+                    <p className="px-5 pb-5 text-[14px] leading-relaxed text-muted-foreground md:px-6 md:text-[15px]">
                       {t(aKey)}
                     </p>
                   </motion.div>

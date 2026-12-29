@@ -6,17 +6,26 @@ const LOOKS = [
 
 export default function HeroLooks() {
   return (
-    <div className="mt-6 mb-20 grid grid-cols-3 gap-3 md:mt-10 md:gap-6 lg:gap-8">
+    <div className="mt-10 mb-16 grid grid-cols-3 gap-2.5 md:mt-14 md:gap-5">
       {LOOKS.map((item) => (
         <article
           key={item.tag}
-          className="aurora-rise relative overflow-hidden rounded-[22px] border border-white/[0.13] bg-card shadow-[0_18px_38px_rgba(0,0,0,0.33)]"
+          className="aurora-rise group relative overflow-hidden rounded-[20px] border border-white/10 bg-card shadow-[0_24px_50px_-32px_rgba(0,0,0,0.95)]"
           style={{ animationDelay: item.delay }}
         >
-          <img src={item.src} alt="" className="block aspect-[3/4] w-full object-cover" loading="lazy" decoding="async" />
-          <div className="flex flex-col items-start gap-1 px-3 py-4 text-xs font-bold md:flex-row md:items-center md:justify-between md:gap-3 md:px-6 md:py-6 md:text-base">
-            <span>{item.tag}</span>
-            <span className="text-amber-300">★ {item.score}</span>
+          <img
+            src={item.src}
+            alt=""
+            className="block aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-3 pb-3 text-[11px] font-semibold text-white md:px-5 md:pb-5 md:text-sm">
+            <span className="truncate">{item.tag}</span>
+            <span className="shrink-0 rounded-full border border-amber-300/30 bg-amber-300/15 px-2 py-0.5 text-amber-200">
+              ★ {item.score}
+            </span>
           </div>
         </article>
       ))}

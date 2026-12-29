@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import AuroraSection from '@/components/home/AuroraSection';
 
@@ -29,27 +29,28 @@ export default function TestimonialsSection() {
 
   return (
     <AuroraSection title={t('testimonialsTitle')} subtitle={t('testimonialsSubtitle')}>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
         {TESTIMONIALS.map((item, i) => (
           <motion.article
             key={i}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-20px' }}
-            transition={{ delay: i * 0.09 }}
-            className="flex min-h-[155px] flex-col gap-4 rounded-[22px] border border-white/[0.12] bg-gradient-to-br from-white/[0.05] to-white/[0.015] p-[25px]"
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ delay: i * 0.08 }}
+            className="surface relative flex flex-col gap-4 p-6"
           >
+            <Quote className="absolute right-5 top-5 h-8 w-8 text-white/[0.07]" />
             <div className="flex gap-1">
               {[...Array(5)].map((_, j) => (
-                <Star key={j} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                <Star key={j} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               ))}
             </div>
-            <p className="text-base font-bold leading-snug">{t(item.titleKey)}</p>
+            <p className="font-display text-[17px] font-semibold leading-snug text-foreground">{t(item.titleKey)}</p>
             <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{t(item.textKey)}</p>
-            <div className="flex items-center gap-3 border-t border-white/10 pt-3">
-              <img src={item.avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
+            <div className="flex items-center gap-3 border-t border-white/10 pt-4">
+              <img src={item.avatar} alt="" className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20" />
               <div>
-                <p className="text-sm font-semibold">{t(item.nameKey)}</p>
+                <p className="text-sm font-semibold text-foreground">{t(item.nameKey)}</p>
                 <p className="text-[11px] text-muted-foreground">✓ Verified</p>
               </div>
             </div>

@@ -68,9 +68,9 @@ export default function AccountSettings() {
 
   if (deleted) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center px-8 text-center gap-5">
-        <div className="h-20 w-20 rounded-3xl bg-green-100 flex items-center justify-center">
-          <CheckCircle2 className="h-10 w-10 text-green-500" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-5 px-8 text-center">
+        <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-400/25 bg-emerald-400/10">
+          <CheckCircle2 className="h-9 w-9 text-emerald-400" />
         </div>
         <div>
           <h2 className="text-xl font-bold">{t('deletionRequestedTitle')}</h2>
@@ -89,25 +89,25 @@ export default function AccountSettings() {
   ];
 
   return (
-    <div className="min-h-screen pb-32 max-w-3xl mx-auto">
-      <div className="px-5 pt-8 pb-6">
-        <h1 className="text-2xl font-black tracking-tight">{t('accountSettings')}</h1>
-        <p className="text-sm text-muted-foreground mt-1">{t('manageAccount')}</p>
+    <div className="mx-auto min-h-screen max-w-3xl px-5 pb-32">
+      <div className="pb-6 pt-8">
+        <h1 className="font-display text-[26px] font-bold leading-tight tracking-tight text-foreground">{t('accountSettings')}</h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">{t('manageAccount')}</p>
       </div>
 
       {/* Profile card */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mx-5 mb-5"
+        className="mb-4"
       >
-        <div className="glass bg-gradient-to-br from-primary/15 to-aurora-pink/5 rounded-2xl p-5 flex items-center gap-4">
-          <div className="h-14 w-14 rounded-2xl bg-primary/15 flex items-center justify-center shrink-0">
-            <UserCircle className="h-8 w-8 text-primary" />
+        <div className="surface-accent flex items-center gap-4 p-5">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-aurora-pink text-white shadow-[0_14px_34px_-16px_rgba(140,66,215,0.95)]">
+            <UserCircle className="h-7 w-7" />
           </div>
           <div className="min-w-0">
-            <p className="font-bold text-foreground truncate">{user?.full_name || 'User'}</p>
-            <p className="text-sm text-muted-foreground truncate">{user?.email || ''}</p>
+            <p className="truncate font-display text-[17px] font-semibold text-foreground">{user?.full_name || 'User'}</p>
+            <p className="truncate text-[13px] text-muted-foreground">{user?.email || ''}</p>
           </div>
         </div>
       </motion.div>
@@ -117,16 +117,18 @@ export default function AccountSettings() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="mx-5 glass bg-white/[0.04] rounded-2xl overflow-hidden"
+        className="surface overflow-hidden p-1.5"
       >
         {menuItems.map(({ icon: MenuIcon, label, onClick }, i) => (
           <button
             key={i}
             onClick={onClick}
-            className={`w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-muted/50 transition-colors ${i < menuItems.length - 1 ? 'border-b border-border/50' : ''}`}
+            className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-3.5 text-left transition-colors hover:bg-white/[0.06] ${i < menuItems.length - 1 ? 'border-b border-white/[0.06]' : ''}`}
           >
-            <MenuIcon className="h-4 w-4 text-muted-foreground shrink-0" />
-            <span className="flex-1 text-sm font-medium text-foreground">{label}</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
+              <MenuIcon className="h-4 w-4 text-muted-foreground" />
+            </span>
+            <span className="flex-1 text-sm font-semibold text-foreground">{label}</span>
             <ChevronRight className="h-4 w-4 text-muted-foreground/50" />
           </button>
         ))}
@@ -137,13 +139,15 @@ export default function AccountSettings() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="mx-5 mt-3"
+        className="mt-4"
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <button className="w-full flex items-center gap-3 px-5 py-4 text-left rounded-2xl border border-destructive/20 bg-destructive/5 hover:bg-destructive/10 transition-colors">
-              <Trash2 className="h-4 w-4 text-destructive shrink-0" />
-              <span className="flex-1 text-sm font-medium text-destructive">{t('deleteAccount')}</span>
+            <button className="flex w-full items-center gap-3 rounded-2xl border border-destructive/25 bg-destructive/[0.07] px-4 py-3.5 text-left transition-colors hover:bg-destructive/[0.12]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-destructive/25 bg-destructive/10">
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </span>
+              <span className="flex-1 text-sm font-semibold text-destructive">{t('deleteAccount')}</span>
               <ChevronRight className="h-4 w-4 text-destructive/40" />
             </button>
           </AlertDialogTrigger>
@@ -173,19 +177,19 @@ export default function AccountSettings() {
 
       {/* Contact form sheet */}
       {showContactForm && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex flex-col justify-end">
-          <div className="bg-background rounded-t-3xl max-h-[90vh] overflow-y-auto" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/65 backdrop-blur-md">
+          <div className="max-h-[90vh] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-[#0e0b18]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
             {contactSent ? (
               <div className="flex flex-col items-center justify-center gap-4 py-16 px-8 text-center">
-                <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center">
-                  <CheckCircle2 className="h-8 w-8 text-green-500" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-emerald-400/25 bg-emerald-400/10">
+                  <CheckCircle2 className="h-8 w-8 text-emerald-400" />
                 </div>
                 <p className="font-bold text-lg">{t('contactMessageSent')}</p>
                 <p className="text-sm text-muted-foreground">{t('contactMessageSentDesc')}</p>
               </div>
             ) : (
               <>
-                <div className="sticky top-0 bg-background flex items-center justify-between px-5 pt-5 pb-3 border-b border-border">
+                <div className="sticky top-0 flex items-center justify-between border-b border-white/10 bg-[#0e0b18] px-5 pb-3 pt-5">
                   <h2 className="font-bold text-lg">{t('contactUs')}</h2>
                   <button onClick={() => setShowContactForm(false)} className="h-9 w-9 rounded-full bg-muted flex items-center justify-center">
                     <X className="h-4 w-4" />
@@ -196,20 +200,20 @@ export default function AccountSettings() {
                     placeholder={t('contactSubjectPlaceholder')}
                     value={contactForm.subject}
                     onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
-                    className="rounded-xl"
+                    className="h-11 rounded-xl border-white/12 bg-white/[0.04]"
                   />
                   <Textarea
                     placeholder={t('contactMessagePlaceholder')}
                     value={contactForm.message}
                     onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                    className="rounded-xl h-32"
+                    className="h-32 rounded-xl border-white/12 bg-white/[0.04]"
                   />
                   <div className="flex gap-3 pt-2">
                     <Button variant="outline" className="flex-1 rounded-xl" onClick={() => setShowContactForm(false)}>
                       {t('cancel')}
                     </Button>
                     <Button
-                      className="flex-1 rounded-xl"
+                      className="btn-aurora flex-1 !rounded-xl !py-3 !text-[15px]"
                       onClick={handleContactSubmit}
                       disabled={sendingContact || !contactForm.subject.trim() || !contactForm.message.trim()}
                     >

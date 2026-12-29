@@ -84,7 +84,7 @@ export default function PhotoUploader({ type, imageUrl, onImageUploaded, onClear
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="relative aspect-[3/4] rounded-2xl overflow-hidden glass"
+            className="relative aspect-[3/4] overflow-hidden rounded-[20px] border border-white/12 bg-white/[0.04]"
           >
             <PrivateImg
               src={imageUrl}
@@ -104,26 +104,26 @@ export default function PhotoUploader({ type, imageUrl, onImageUploaded, onClear
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="w-full aspect-[3/4] rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.04] backdrop-blur-md flex flex-col items-center justify-center gap-4 p-4"
+            className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-4 rounded-[20px] border border-dashed border-white/15 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-3.5 transition-colors hover:border-white/25"
           >
             {isUploading ? (
               <div className="w-8 h-8 border-3 border-muted-foreground/30 border-t-primary rounded-full animate-spin" />
             ) : (
               <>
-                <div className="h-14 w-14 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center shadow-[0_0_24px_rgba(140,66,215,0.3)]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.05] shadow-[0_0_28px_-6px_rgba(140,66,215,0.55)]">
                   <Icon className="h-6 w-6 text-muted-foreground" />
                 </div>
                 <div className="flex flex-col gap-2 w-full">
                   <button
                     onClick={openCamera}
-                    className="w-full flex items-center justify-center gap-2 h-10 rounded-xl bg-gradient-to-r from-primary to-aurora-pink text-white text-sm font-semibold transition-opacity active:opacity-80 hover:brightness-110"
+                    className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-aurora-pink text-[13px] font-semibold text-white shadow-[0_10px_24px_-14px_rgba(140,66,215,0.95)] transition-opacity hover:brightness-110 active:opacity-80"
                   >
                     <Camera className="h-4 w-4" />
                     {t('takePhoto')}
                   </button>
                   <button
                     onClick={handleGalleryClick}
-                    className="w-full flex items-center justify-center gap-2 h-10 rounded-xl bg-white/[0.06] border border-white/15 text-sm font-medium text-foreground transition-colors hover:bg-white/10 active:opacity-80"
+                    className="flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] text-[13px] font-semibold text-foreground transition-colors hover:bg-white/10 active:opacity-80"
                   >
                     <ImagePlus className="h-4 w-4" />
                     {t('gallery')}

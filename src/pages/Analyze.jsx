@@ -159,19 +159,22 @@ export default function Analyze() {
       <AnimatePresence>{isAnalyzing && <AnalyzingOverlay />}</AnimatePresence>
       <AnimatePresence>{showPaywall && <Paywall onClose={() => setShowPaywall(false)} />}</AnimatePresence>
 
-      <div className="max-w-3xl lg:max-w-4xl mx-auto">
+      <div className="mx-auto max-w-3xl px-5 lg:max-w-4xl">
         {/* Hero text */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="px-6 pt-6 mb-6"
+          className="pt-6 mb-7"
         >
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-            {t('doesThisOutfit')}
-            <br />
-            <span className="bg-gradient-to-r from-primary to-aurora-pink bg-clip-text text-transparent">{t('suitYou')}</span>
-          </h2>
-          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+          <span className="eyebrow mb-4">
+            <Sparkles className="h-3 w-3 text-aurora-pink" />
+            StyleMe AI
+          </span>
+          <h1 className="font-display text-[2rem] font-bold leading-[1.06] tracking-tight md:text-[2.7rem]">
+            <span className="block">{t('doesThisOutfit')}</span>
+            <span className="gradient-text">{t('suitYou')}</span>
+          </h1>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
             {t('homeSubtitle')}
           </p>
         </motion.div>
@@ -181,7 +184,7 @@ export default function Analyze() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="px-6"
+          className="surface p-5 md:p-6"
         >
           <div className="flex gap-4">
             <PhotoUploader
@@ -204,12 +207,12 @@ export default function Analyze() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="px-6 mt-6"
+          className="mt-6"
         >
           <button
             onClick={handleAnalyze}
             disabled={!canAnalyze}
-            className="btn-aurora w-full justify-center disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+            className="btn-aurora w-full justify-center disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             <Sparkles className="h-5 w-5" />
             {t('analyzeMyLook')}
@@ -222,19 +225,20 @@ export default function Analyze() {
           )}
 
           {userData && (
-            <div className="mt-3 flex justify-center">
+            <div className="mt-4 flex justify-center">
               {paidCredits > 0 ? (
-                <span className="text-xs text-primary font-medium bg-primary/10 px-3 py-1 rounded-full">
-                  ⚡ {paidCredits} {paidCredits > 1 ? t('creditsRemaining') : t('creditRemaining')}
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/12 px-3.5 py-1.5 text-xs font-semibold text-foreground">
+                  <span className="text-aurora-pink">⚡</span>
+                  {paidCredits} {paidCredits > 1 ? t('creditsRemaining') : t('creditRemaining')}
                 </span>
               ) : freeUsed < FREE_ANALYSES ? (
-                <span className="text-xs text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
                   {FREE_ANALYSES - freeUsed} {FREE_ANALYSES - freeUsed > 1 ? t('freeAnalysesRemaining') : t('freeAnalysisRemaining')}
                 </span>
               ) : (
                 <button
                   onClick={() => setShowPaywall(true)}
-                  className="text-xs text-primary font-medium underline"
+                  className="text-xs font-semibold text-primary underline underline-offset-4 hover:text-aurora-pink"
                 >
                   {t('noMoreFreeAnalyses')} → {t('buyPack')}
                 </button>

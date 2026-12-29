@@ -158,7 +158,7 @@ export default function Register() {
         subtitle={s.otpSubtitle(email)}
       >
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+          <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
             {error}
           </div>
         )}
@@ -181,7 +181,7 @@ export default function Register() {
           </InputOTP>
         </div>
         <Button
-          className="w-full h-12 font-medium"
+          className="btn-aurora w-full !rounded-xl !py-3.5 !text-base"
           onClick={handleVerify}
           disabled={loading || otpCode.length < 6}
         >
@@ -213,28 +213,26 @@ export default function Register() {
         </>
       }
     >
-      <div className="space-y-3 mb-6">
-        <Button variant="outline" className="w-full h-12 text-sm font-medium" onClick={() => base44.auth.loginWithProvider("google", safeReturnTo())}>
-          <GoogleIcon className="w-5 h-5 mr-2" />
+      <div className="space-y-2.5 mb-5">
+        <button type="button" className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] text-sm font-semibold transition-colors hover:border-white/25 hover:bg-white/[0.08]" onClick={() => base44.auth.loginWithProvider("google", safeReturnTo())}>
+          <GoogleIcon className="h-[18px] w-[18px]" />
           {s.google}
-        </Button>
-        <Button variant="outline" className="w-full h-12 text-sm font-medium" onClick={() => base44.auth.loginWithProvider("apple", safeReturnTo())}>
-          <AppleIcon className="w-5 h-5 mr-2" />
+        </button>
+        <button type="button" className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] text-sm font-semibold transition-colors hover:border-white/25 hover:bg-white/[0.08]" onClick={() => base44.auth.loginWithProvider("apple", safeReturnTo())}>
+          <AppleIcon className="h-[18px] w-[18px]" />
           {s.apple}
-        </Button>
+        </button>
       </div>
 
-      <div className="relative mb-6">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-3 text-muted-foreground">{s.or}</span>
+      <div className="relative mb-5">
+        <div className="rule-glow absolute inset-x-0 top-1/2" />
+        <div className="relative flex justify-center">
+          <span className="bg-[#151122] px-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{s.or}</span>
         </div>
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+        <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
           {error}
         </div>
       )}
@@ -244,24 +242,24 @@ export default function Register() {
           <Label htmlFor="email">{s.emailLabel}</Label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input id="email" type="email" autoComplete="email" autoFocus placeholder={s.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} className="pl-10 h-12" required />
+            <Input id="email" type="email" autoComplete="email" autoFocus placeholder={s.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 rounded-xl border-white/12 bg-white/[0.04] pl-10 text-[15px]" required />
           </div>
         </div>
         <div className="space-y-2">
           <Label htmlFor="password">{s.passLabel}</Label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input id="password" type="password" autoComplete="new-password" placeholder={s.passPlaceholder} value={password} onChange={(e) => setPassword(e.target.value)} className="pl-10 h-12" required />
+            <Input id="password" type="password" autoComplete="new-password" placeholder={s.passPlaceholder} value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 rounded-xl border-white/12 bg-white/[0.04] pl-10 text-[15px]" required />
           </div>
         </div>
         <div className="space-y-2">
           <Label htmlFor="confirm">{s.confirmLabel}</Label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input id="confirm" type="password" autoComplete="new-password" placeholder={s.passPlaceholder} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="pl-10 h-12" required />
+            <Input id="confirm" type="password" autoComplete="new-password" placeholder={s.passPlaceholder} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="h-11 rounded-xl border-white/12 bg-white/[0.04] pl-10 text-[15px]" required />
           </div>
         </div>
-        <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+        <Button type="submit" className="btn-aurora w-full !rounded-xl !py-3.5 !text-base" disabled={loading}>
           {loading ? (
             <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{s.submitting}</>
           ) : s.submit}

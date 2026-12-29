@@ -81,7 +81,7 @@ export default function ResultCard({ result, generatedImage, personImage, outfit
       className="mx-6 mt-6 mb-8"
       data-testid="result-card"
     >
-      <div className="glass bg-white/[0.04] rounded-3xl p-6">
+      <div className="surface p-5 md:p-6">
         {/* Comparison: photo + outfit → AI result */}
         {generatedImage && (
           <motion.div

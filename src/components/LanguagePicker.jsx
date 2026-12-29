@@ -33,11 +33,11 @@ export default function LanguagePicker() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-          className="w-full max-w-sm bg-card rounded-t-3xl sm:rounded-3xl border border-border shadow-2xl p-6 pb-10 sm:pb-6"
+          className="surface w-full max-w-sm rounded-t-3xl border-white/12 bg-[#120e1f] p-6 pb-10 shadow-2xl sm:rounded-3xl sm:pb-6"
         >
-          <div className="flex flex-col items-center text-center mb-6">
-            <div className="text-4xl mb-3">🌍</div>
-            <h2 className="text-xl font-bold">{tPreview('chooseLanguage')}</h2>
+          <div className="mb-6 flex flex-col items-center text-center">
+            <div className="mb-3 text-4xl">🌍</div>
+            <h2 className="font-display text-xl font-semibold text-foreground">{tPreview('chooseLanguage')}</h2>
             <p className="text-sm text-muted-foreground mt-1">{tPreview('languageSubtitle')}</p>
           </div>
 
@@ -46,10 +46,10 @@ export default function LanguagePicker() {
               <button
                 key={lang.code}
                 onClick={() => setSelected(lang.code)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-2xl border-2 text-left transition-all active:scale-95 ${
+                className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all active:scale-95 ${
                   selected === lang.code
-                    ? 'border-primary bg-primary/10 text-primary font-semibold'
-                    : 'border-border bg-background text-foreground'
+                    ? 'border-primary/60 bg-gradient-to-r from-primary/25 to-aurora-pink/10 font-semibold text-white'
+                    : 'border-white/10 bg-white/[0.04] text-foreground hover:border-white/20'
                 }`}
               >
                 <span className="text-2xl">{lang.flag}</span>
@@ -60,7 +60,7 @@ export default function LanguagePicker() {
 
           <button
             onClick={() => setLang(selected)}
-            className="w-full h-12 rounded-2xl bg-primary text-primary-foreground font-semibold text-base transition-opacity active:opacity-80"
+            className="btn-aurora w-full !rounded-xl !py-3.5 !text-base"
           >
             {tPreview('confirm')}
           </button>
