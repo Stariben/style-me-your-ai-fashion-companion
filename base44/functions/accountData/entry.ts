@@ -25,9 +25,9 @@ Deno.serve(async (req) => {
       ]);
       return Response.json({
         exported_at: new Date().toISOString(),
-        account: { id: user.id, email: user.email, full_name: user.full_name },
-        analyses: analyses.map(({ id, created_date, person_image, outfit_image, generated_image, match_score, verdict, result_json }) =>
-          ({ id, created_date, person_image, outfit_image, generated_image, match_score, verdict, result_json })),
+        account: { id: user.id, email: user.email, full_name: user.full_name, saved_person_photo: user.saved_person_photo },
+        analyses: analyses.map(({ id, created_date, person_image, outfit_image, generated_image, match_score, verdict, result_json, is_favorite, occasion }) =>
+          ({ id, created_date, person_image, outfit_image, generated_image, match_score, verdict, result_json, is_favorite, occasion })),
         credits: credits.map(({ analysis_credits, free_analyses_used }) => ({ analysis_credits, free_analyses_used })),
         style_profiles: styleProfiles.map(({ profile_json, generated_at }) => ({ profile_json, generated_at })),
         uploaded_files: files.map((f) => f.file_uri),
@@ -51,6 +51,8 @@ Deno.serve(async (req) => {
       for (const [entity, rows] of groups) {
         for (const r of rows) await db[entity].delete(r.id);
       }
+      // Cleared first in case the user record itself cannot be deleted.
+      if (user.saved_person_photo) await db.User.update(user.id, { saved_person_photo: '' });
       let userDeleted = true;
       try { await db.User.delete(user.id); } catch (e) { console.error('User delete failed:', e); userDeleted = false; }
       return Response.json({ deleted: true, userDeleted });

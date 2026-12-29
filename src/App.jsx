@@ -16,6 +16,7 @@ import Contact from './pages/Contact';
 import FashionTips from './pages/FashionTips';
 import TermsAndConditions from './pages/TermsAndConditions';
 import LegalNotice from './pages/LegalNotice';
+import ExampleResult from './pages/ExampleResult';
 import BottomNav from './components/BottomNav';
 import PageTransition from './components/PageTransition';
 import MobileHeader from './components/MobileHeader';
@@ -77,6 +78,7 @@ const AuthenticatedApp = () => {
           <Route path="/about" element={<PageTransition><About /></PageTransition>} />
           <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
           <Route path="/fashion-tips" element={<PageTransition><FashionTips /></PageTransition>} />
+          <Route path="/example" element={<PageTransition><ExampleResult /></PageTransition>} />
 
           {/* Protected routes */}
           <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>

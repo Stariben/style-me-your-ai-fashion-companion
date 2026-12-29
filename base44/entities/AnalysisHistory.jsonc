@@ -29,6 +29,32 @@
     "result_json": {
       "type": "string",
       "title": "Full Result JSON"
+    },
+    "is_favorite": {
+      "type": "boolean",
+      "title": "Favorite",
+      "default": false
+    },
+    "occasion": {
+      "type": "string",
+      "title": "Occasion",
+      "enum": [
+        "none",
+        "casual",
+        "work",
+        "evening",
+        "sport",
+        "special"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow"
+      ],
+      "default": "none"
     }
   },
   "required": [],

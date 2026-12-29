@@ -10,6 +10,8 @@ import ResultCard from '../components/ResultCard';
 import ImageLightbox from '../components/ImageLightbox';
 import PrivateImg from '../components/PrivateImg';
 import AiBadge from '@/components/AiBadge';
+import WardrobeFilters from '@/components/history/WardrobeFilters';
+import { uxText } from '@/lib/uxTexts';
 
 function HistoryItemModal({ item, onClose }) {
   const { t } = useLang();
@@ -37,7 +39,7 @@ function HistoryItemModal({ item, onClose }) {
             <X className="h-4 w-4" />
           </button>
         </div>
-        <ResultCard result={result} generatedImage={item.generated_image} personImage={item.person_image} outfitImage={item.outfit_image} onReset={onClose} />
+        <ResultCard result={result} generatedImage={item.generated_image} personImage={item.person_image} outfitImage={item.outfit_image} onReset={onClose} recordId={item.id} favorite={item.is_favorite} occasion={item.occasion} />
       </motion.div>
     </motion.div>,
     document.body
@@ -138,7 +140,7 @@ function CompareView({ itemA, itemB, onClose, getScoreColor }) {
 }
 
 export default function History() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [selected, setSelected] = useState(null);
   const [compareMode, setCompareMode] = useState(false);
   const [compareItems, setCompareItems] = useState([]);
@@ -147,14 +149,20 @@ export default function History() {
   const [deleteItems, setDeleteItems] = useState([]);
   const [deleting, setDeleting] = useState(false);
   const queryClient = useQueryClient();
+  const [filters, setFilters] = useState({ favorites: false, occasion: '', sort: '-created_date' });
+  const isFiltered = filters.favorites || !!filters.occasion;
 
   const { data: items = [], isLoading } = useQuery({
-    queryKey: ['analysis-history'],
+    queryKey: ['analysis-history', filters],
     queryFn: async () => {
       const me = await base44.auth.me();
       const res = await base44.entities.AnalysisHistory.filter(
-        { $or: [{ user_id: me.id }, { created_by_id: me.id }] },
-        { sort: '-created_date', limit: 50 }
+        {
+          $or: [{ user_id: me.id }, { created_by_id: me.id }],
+          ...(filters.favorites && { is_favorite: true }),
+          ...(filters.occasion && { occasion: filters.occasion }),
+        },
+        { sort: filters.sort, limit: 50 }
       );
       return res.items;
     },
@@ -288,7 +296,13 @@ export default function History() {
         </div>
       )}
 
-      {!isLoading && items.length === 0 && (
+      {!compareMode && !deleteMode && <WardrobeFilters filters={filters} onChange={setFilters} />}
+
+      {!isLoading && items.length === 0 && isFiltered && (
+        <p className="py-10 text-center text-sm text-muted-foreground">{uxText(lang, 'noMatch')}</p>
+      )}
+
+      {!isLoading && items.length === 0 && !isFiltered && (
         <div className="surface flex flex-col items-center justify-center gap-3 px-8 py-16 text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-primary/25 to-aurora-pink/10">
             <Clock className="h-7 w-7 text-aurora-pink" />

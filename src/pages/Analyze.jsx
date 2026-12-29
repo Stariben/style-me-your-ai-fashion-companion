@@ -1,4 +1,6 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
+import AnalysisError from '@/components/analyze/AnalysisError';
+import { uxText } from '@/lib/uxTexts';
 import { useMutation } from '@tanstack/react-query';
 import { useLang } from '@/lib/i18n';
 import { Sparkles, RefreshCw } from 'lucide-react';
@@ -23,6 +25,19 @@ export default function Analyze() {
   const [generatedImage, setGeneratedImage] = useState(null);
   const [showPaywall, setShowPaywall] = useState(false);
   const [userData, setUserData] = useState(null);
+  const [historyId, setHistoryId] = useState(null);
+  const resultRef = useRef(null);
+
+  // Pre-fill the remembered photo, without replacing one the user just added
+  useEffect(() => {
+    base44.auth.me().then((me) => {
+      if (me.saved_person_photo) setPersonImage((current) => current || me.saved_person_photo);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [result]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -111,9 +126,10 @@ export default function Analyze() {
         throw new Error(res.data?.error || 'Analyse échouée');
       }
 
-      return { analysis: res.data.analysis, imageUrl: res.data.imageUrl };
+      return { analysis: res.data.analysis, imageUrl: res.data.imageUrl, historyId: res.data.historyId };
     },
-    onSuccess: async ({ analysis, imageUrl }) => {
+    onSuccess: async ({ analysis, imageUrl, historyId }) => {
+      setHistoryId(historyId);
       setResult(analysis);
       setGeneratedImage(imageUrl);
       const me = await base44.auth.me();
@@ -121,7 +137,7 @@ export default function Analyze() {
       setUserData(res.items[0] || { analysis_credits: 0, free_analyses_used: 0 });
     },
     onError: (err) => {
-      if (err.message === 'quota_exceeded') return;
+      if (err.response?.data?.needsPayment) setShowPaywall(true);
     },
   });
 
@@ -218,10 +234,14 @@ export default function Analyze() {
             {t('analyzeMyLook')}
           </button>
 
-          {!personImage && !outfitImage && (
+          {(!personImage || !outfitImage) && (
             <p className="text-xs text-center text-muted-foreground mt-3">
-              {t('uploadBothPhotos')}
+              {!personImage && !outfitImage ? t('uploadBothPhotos') : uxText(lang, personImage ? 'missingOutfit' : 'missingPerson')}
             </p>
+          )}
+
+          {analyzeMutation.isError && analyzeMutation.error.message !== 'quota_exceeded' && !analyzeMutation.error.response?.data?.needsPayment && (
+            <AnalysisError error={analyzeMutation.error} onRetry={handleAnalyze} />
           )}
 
           {userData && (
@@ -248,9 +268,11 @@ export default function Analyze() {
         </motion.div>
 
         {/* Results */}
-        <AnimatePresence>
-          {result && <ResultCard key="result-card" result={result} generatedImage={generatedImage} personImage={personImage} outfitImage={outfitImage} onReset={handleReset} />}
-        </AnimatePresence>
+        <div ref={resultRef} className="scroll-mt-20">
+          <AnimatePresence>
+            {result && <ResultCard key={historyId || 'result-card'} recordId={historyId} result={result} generatedImage={generatedImage} personImage={personImage} outfitImage={outfitImage} onReset={handleReset} />}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );

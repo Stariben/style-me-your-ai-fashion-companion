@@ -221,8 +221,9 @@ Describe very specifically: the person's ethnicity/skin tone (exact shade), gend
       }));
 
       // ----- 6. SAUVEGARDER DANS L'HISTORIQUE (côté serveur, fiable) -----
+      let historyId = null;
       try {
-        await base44.asServiceRole.entities.AnalysisHistory.create({
+        const record = await base44.asServiceRole.entities.AnalysisHistory.create({
           person_image: personImg,
           outfit_image: outfitImg,
           generated_image: generatedUri,
@@ -231,6 +232,7 @@ Describe very specifically: the person's ethnicity/skin tone (exact shade), gend
           result_json: JSON.stringify(analysis),
           user_id: user.id,
         });
+        historyId = record.id;
       } catch (histErr) {
         console.error('History save failed (non-blocking):', histErr);
       }
@@ -240,6 +242,7 @@ Describe very specifically: the person's ethnicity/skin tone (exact shade), gend
       return Response.json({
         analysis,
         imageUrl: generatedUri,
+        historyId,
       });
     } catch (iaError) {
       // ----- REFUND AUTOMATIQUE SI L'IA ÉCHOUE (via $inc pour préserver les crédits ajoutés concurremment) -----

@@ -4,6 +4,7 @@ import ImageLightbox from '@/components/ImageLightbox';
 import PrivateImg from '@/components/PrivateImg';
 import AiBadge from '@/components/AiBadge';
 import SuggestionCard from '@/components/SuggestionCard';
+import ResultActions from '@/components/result/ResultActions';
 import { ThumbsUp, ThumbsDown, Lightbulb, RefreshCw, Sparkles } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 
@@ -71,7 +72,7 @@ function CompareTile({ src, label, highlight }) {
   );
 }
 
-export default function ResultCard({ result, generatedImage, personImage, outfitImage, onReset }) {
+export default function ResultCard({ result, generatedImage, personImage, outfitImage, onReset, recordId, favorite, occasion, demo = false }) {
   const { t } = useLang();
   if (!result) return null;
 
@@ -190,10 +191,15 @@ export default function ResultCard({ result, generatedImage, personImage, outfit
           </div>
         )}
 
-        <button onClick={onReset} className="login-aurora w-full flex items-center justify-center gap-2 h-12">
-          <RefreshCw className="h-4 w-4" />
-          {t('tryAnotherOutfit')}
-        </button>
+        {!demo && (
+          <>
+            <ResultActions generatedImage={generatedImage} personImage={personImage} recordId={recordId} favorite={favorite} occasion={occasion} />
+            <button onClick={onReset} className="login-aurora w-full flex items-center justify-center gap-2 h-12">
+              <RefreshCw className="h-4 w-4" />
+              {t('tryAnotherOutfit')}
+            </button>
+          </>
+        )}
       </div>
     </motion.div>
   );

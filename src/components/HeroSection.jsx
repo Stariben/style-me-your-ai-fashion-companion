@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { uxText } from '@/lib/uxTexts';
 import { Sparkles } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import BeforeAfterDemo from '@/components/home/BeforeAfterDemo';
 import HeroLooks from '@/components/home/HeroLooks';
 
 export default function HeroSection({ onStartAnalysis }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   return (
     <section className="px-5 md:px-10">
@@ -41,6 +43,9 @@ export default function HeroSection({ onStartAnalysis }) {
                 <span>{t('pricingFreeDesc')}</span>
               </div>
             </div>
+            <Link to="/example" className="mt-5 inline-block text-sm font-semibold text-foreground underline underline-offset-4 hover:text-aurora-pink">
+              {uxText(lang, 'seeExample')}
+            </Link>
           </motion.div>
 
           <motion.div
