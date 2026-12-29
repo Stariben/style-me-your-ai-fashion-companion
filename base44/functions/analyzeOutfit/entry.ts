@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 import { hasAcceptedTerms } from '../../shared/termsConsent.ts';
 import { getCreditsRecord } from '../../shared/credits.ts';
+import { claimFreeAnalysis } from '../../shared/freeLimit.ts';
 import { isValidImageRef, toFetchableUrl, privatize } from '../../shared/privateFile.ts';
 import { ownsFile } from '../../shared/fileAccess.ts';
 
@@ -99,6 +100,13 @@ Deno.serve(async (req) => {
 
     // ----- 4. DÉCOMPTE AVANT L'IA (sérialisé par le verrou par utilisateur, TTL > durée max d'analyse) -----
     const useFreeAnalysis = paidCredits === 0;
+    if (useFreeAnalysis && !(await claimFreeAnalysis(base44.asServiceRole.entities, user.id))) {
+      await base44.asServiceRole.entities.AnalysisLock.delete(lock.id).catch(() => {});
+      return Response.json(
+        { error: 'Le quota gratuit du jour est atteint. Réessayez demain.', dailyLimit: true },
+        { status: 429 }
+      );
+    }
     if (useFreeAnalysis) {
       await base44.asServiceRole.entities.UserCredits.update(creditsRec.id, { free_analyses_used: freeUsed + 1 });
     } else {
