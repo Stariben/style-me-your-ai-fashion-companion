@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { sha256, newApiKey, SHOP_RE, publicBrand, monthStartIso } from '../../shared/brand.ts';
+import { isInvited, listInvites, addInvite, removeInvite } from '../../shared/brandInvite.ts';
 
 const API_VERSION = '2024-10';
 
@@ -68,13 +69,16 @@ export default async function (req: Request) {
     const body = await req.json();
     const action = body.action;
 
-    // ----- Validation administrateur (réservé aux admins) -----
-    if (action === 'adminList' || action === 'adminSetApproval') {
+    // ----- Invitations et validation (réservé aux admins) -----
+    if (['adminList', 'adminSetApproval', 'adminInvite', 'adminRemoveInvite'].includes(action)) {
       if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+      if (action === 'adminInvite') return await addInvite(base44, body.email);
+      if (action === 'adminRemoveInvite') return await removeInvite(db, body.inviteId);
       if (action === 'adminList') {
         const r = await db.Brand.list('-created_date', 100);
         const items = Array.isArray(r) ? r : r.items;
         return Response.json({
+          invites: await listInvites(db),
           brands: items.map((b: any) => ({
             id: b.id, name: b.name, shop_domain: b.shop_domain || '', product_count: b.product_count || 0,
             approval_status: b.approval_status || 'pending', has_key: !!b.api_key_hash, created_date: b.created_date,
@@ -114,6 +118,12 @@ export default async function (req: Request) {
         }
       }
       return Response.json({ ok: true });
+    }
+
+    // ----- Accès réservé aux marques invitées -----
+    if (!(await isInvited(db, user))) {
+      if (action === 'get') return Response.json({ brand: null, invited: false });
+      return Response.json({ error: 'Accès réservé aux marques invitées' }, { status: 403 });
     }
 
     const found = await db.Brand.filter({ owner_id: user.id }, { limit: 1 });

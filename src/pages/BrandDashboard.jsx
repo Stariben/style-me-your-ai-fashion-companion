@@ -9,6 +9,7 @@ import BrandJobsStep from '@/components/brand/BrandJobsStep';
 import BrandDocs from '@/components/brand/BrandDocs';
 import BrandWidgetStep from '@/components/brand/BrandWidgetStep';
 import BrandAdminPanel from '@/components/brand/BrandAdminPanel';
+import BrandInviteOnly from '@/components/brand/BrandInviteOnly';
 import { base44 } from '@/api/base44Client';
 
 export default function BrandDashboard() {
@@ -42,7 +43,8 @@ export default function BrandDashboard() {
         )}
 
         {isLoading && <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-primary" />}
-        {!isLoading && !brand && !error && <BrandSetupForm brand={null} onSaved={refresh} />}
+        {data?.invited === false && <BrandInviteOnly />}
+        {!isLoading && !brand && !error && data?.invited !== false && <BrandSetupForm brand={null} onSaved={refresh} />}
         {brand && (
           <Tabs defaultValue="shop">
             <TabsList className="flex h-auto flex-wrap gap-1 rounded-2xl border border-white/[0.09] bg-white/[0.04] p-1.5">
