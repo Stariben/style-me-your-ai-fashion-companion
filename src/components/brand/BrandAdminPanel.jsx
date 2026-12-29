@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/components/ui/use-toast';
 import { brandAdmin, notifyError } from '@/lib/brandAdmin';
-import BrandInvites from '@/components/brand/BrandInvites';
 
 const LABELS = { pending: 'En attente', approved: 'Validée', rejected: 'Refusée' };
 const TONES = {
@@ -24,7 +23,6 @@ export default function BrandAdminPanel() {
 
   return (
     <div className="space-y-2.5">
-      <BrandInvites invites={data?.invites || []} />
       {brands.length === 0 && <p className="surface p-5 text-sm text-muted-foreground">Aucune marque pour le moment.</p>}
       {brands.map((b) => (
         <div key={b.id} className="surface flex flex-wrap items-center justify-between gap-3 p-4">
