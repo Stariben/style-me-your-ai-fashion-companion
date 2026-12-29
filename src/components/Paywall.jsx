@@ -4,10 +4,12 @@ import { Sparkles, Zap, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
 import { useLang } from '@/lib/i18n';
+import { legalText } from '@/lib/legalTexts';
 
 export default function Paywall({ onClose }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [loading, setLoading] = useState(null);
+  const [waived, setWaived] = useState(false);
 
   const PACKS = [
     {
@@ -113,13 +115,24 @@ export default function Paywall({ onClose }) {
                 variant={pack.highlight ? 'default' : 'outline'}
                 className="rounded-xl min-w-[80px]"
                 onClick={() => handleBuy(pack.id)}
-                disabled={loading !== null}
+                disabled={loading !== null || !waived}
               >
                 {loading === pack.id ? '...' : pack.price}
               </Button>
             </div>
           ))}
         </div>
+
+        <label className="mb-4 flex cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <input
+            type="checkbox"
+            checked={waived}
+            onChange={(e) => setWaived(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[#8C42D7]"
+          />
+          <span className="text-[11.5px] leading-snug text-muted-foreground">{legalText(lang, 'withdrawal')}</span>
+        </label>
+        {!waived && <p className="mb-3 -mt-2 text-center text-[11px] text-aurora-pink">{legalText(lang, 'withdrawalRequired')}</p>}
 
         <p className="text-[11px] text-center text-muted-foreground">
           {t('paywallSecure')}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { useLang } from '@/lib/i18n';
+import { legalText } from '@/lib/legalTexts';
 import { getFashionTips } from '@/lib/fashionTipsContent';
 
 const scrollToSection = (id) => {
@@ -46,6 +47,7 @@ export default function Footer() {
             <Link to="/contact" className={LINK}>{t('contactUs')}</Link>
             <Link to="/privacy" className={LINK}>{t('privacyPolicy')}</Link>
             <Link to="/terms" className={LINK}>{t('termsTitle')}</Link>
+            <Link to="/legal" className={LINK}>{legalText(lang, 'legalNotice')}</Link>
           </div>
         </div>
 

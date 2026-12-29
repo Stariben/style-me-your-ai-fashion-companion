@@ -15,6 +15,7 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import FashionTips from './pages/FashionTips';
 import TermsAndConditions from './pages/TermsAndConditions';
+import LegalNotice from './pages/LegalNotice';
 import BottomNav from './components/BottomNav';
 import PageTransition from './components/PageTransition';
 import MobileHeader from './components/MobileHeader';
@@ -72,6 +73,7 @@ const AuthenticatedApp = () => {
           {/* Public support pages */}
           <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><TermsAndConditions /></PageTransition>} />
+          <Route path="/legal" element={<PageTransition><LegalNotice /></PageTransition>} />
           <Route path="/about" element={<PageTransition><About /></PageTransition>} />
           <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
           <Route path="/fashion-tips" element={<PageTransition><FashionTips /></PageTransition>} />

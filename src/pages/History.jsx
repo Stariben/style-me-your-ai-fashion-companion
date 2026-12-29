@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import ResultCard from '../components/ResultCard';
 import ImageLightbox from '../components/ImageLightbox';
 import PrivateImg from '../components/PrivateImg';
+import AiBadge from '@/components/AiBadge';
 
 function HistoryItemModal({ item, onClose }) {
   const { t } = useLang();
@@ -53,7 +54,8 @@ function CompareView({ itemA, itemB, onClose, getScoreColor }) {
   const ColCard = ({ item, result }) => (
     <div className="flex-1 min-w-0 flex flex-col gap-3">
       {item.generated_image && (
-        <div className="rounded-2xl overflow-hidden border border-border aspect-[3/4] cursor-zoom-in" onClick={() => setZoom({ src: item.generated_image, alt: 'AI preview' })}>
+        <div className="relative rounded-2xl overflow-hidden border border-border aspect-[3/4] cursor-zoom-in" onClick={() => setZoom({ src: item.generated_image, alt: 'AI preview' })}>
+          <AiBadge />
           <PrivateImg src={item.generated_image} alt="AI preview" className="w-full h-full object-cover" />
         </div>
       )}
