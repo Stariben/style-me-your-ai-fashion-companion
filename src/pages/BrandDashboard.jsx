@@ -7,6 +7,7 @@ import BrandCatalogStep from '@/components/brand/BrandCatalogStep';
 import BrandKeysStep from '@/components/brand/BrandKeysStep';
 import BrandJobsStep from '@/components/brand/BrandJobsStep';
 import BrandDocs from '@/components/brand/BrandDocs';
+import BrandWidgetStep from '@/components/brand/BrandWidgetStep';
 import BrandAdminPanel from '@/components/brand/BrandAdminPanel';
 import { base44 } from '@/api/base44Client';
 
@@ -50,6 +51,7 @@ export default function BrandDashboard() {
                 ['catalog', '2. Catalogue'],
                 ['keys', '3. Clés API'],
                 ['jobs', '4. Essayages'],
+                ['widget', '5. Module site'],
                 ['docs', 'Documentation'],
               ].map(([value, label]) => (
                 <TabsTrigger
@@ -69,6 +71,7 @@ export default function BrandDashboard() {
               <TabsContent value="catalog"><BrandCatalogStep brand={brand} onSynced={refresh} /></TabsContent>
               <TabsContent value="keys"><BrandKeysStep brand={brand} usage={data.usage} onChange={refresh} /></TabsContent>
               <TabsContent value="jobs"><BrandJobsStep /></TabsContent>
+              <TabsContent value="widget"><BrandWidgetStep brand={brand} onChange={refresh} /></TabsContent>
               <TabsContent value="docs"><BrandDocs /></TabsContent>
             </div>
           </Tabs>

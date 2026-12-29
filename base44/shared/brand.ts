@@ -33,5 +33,6 @@ export function publicBrand(b: any) {
     shop_connected: !!b.shop_token,
     has_key: !!b.api_key_hash,
     approval_status: b.approval_status || 'pending',
+    widget_key: b.widget_key || '',
   };
 }

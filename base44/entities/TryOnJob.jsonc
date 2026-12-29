@@ -19,6 +19,10 @@
       "title": "Status",
       "default": "processing"
     },
+    "visitor_hash": {
+      "type": "string",
+      "title": "Hashed widget visitor (rate limit)"
+    },
     "result_uri": {
       "type": "string",
       "title": "Private result file URI"

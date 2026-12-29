@@ -31,6 +31,7 @@ import { LangProvider } from '@/lib/i18n';
 import LanguagePicker from '@/components/LanguagePicker';
 import { CameraProvider } from '@/lib/CameraContext';
 import TermsConsentModal from '@/components/TermsConsentModal';
+import EmbedTryOn from './pages/EmbedTryOn';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -99,6 +100,17 @@ const AuthenticatedApp = () => {
 
 
 function App() {
+
+  // The website widget runs inside a brand's page: no sign-in, navigation or popups
+  if (window.location.pathname.startsWith('/embed/')) {
+    return (
+      <Router>
+        <Routes>
+          <Route path="/embed/:widgetKey" element={<EmbedTryOn />} />
+        </Routes>
+      </Router>
+    );
+  }
 
   return (
     <LangProvider>

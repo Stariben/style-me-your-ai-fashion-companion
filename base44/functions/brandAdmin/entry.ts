@@ -87,7 +87,7 @@ export default async function (req: Request) {
       }
       // Rejecting or resetting also revokes any existing key
       const patch: any = { approval_status: status };
-      if (status !== 'approved') Object.assign(patch, { api_key_hash: '', api_key_prefix: '', key_created_at: '' });
+      if (status !== 'approved') Object.assign(patch, { api_key_hash: '', api_key_prefix: '', key_created_at: '', widget_key: '' });
       const target = await db.Brand.get(body.brandId).catch(() => null);
       if (!target) return Response.json({ error: 'Marque introuvable' }, { status: 404 });
       await db.Brand.update(body.brandId, patch);
@@ -197,6 +197,21 @@ export default async function (req: Request) {
 
     if (action === 'revokeKey') {
       await db.Brand.update(brand.id, { api_key_hash: '', api_key_prefix: '', key_created_at: '' });
+      return Response.json({ ok: true });
+    }
+
+    if (action === 'enableWidget') {
+      if (brand.approval_status !== 'approved') {
+        return Response.json({ error: 'Votre espace marque doit être validé par un administrateur' }, { status: 403 });
+      }
+      if (!brand.widget_key) {
+        await db.Brand.update(brand.id, { widget_key: 'wg_' + crypto.randomUUID().replace(/-/g, '') });
+      }
+      return Response.json({ ok: true });
+    }
+
+    if (action === 'disableWidget') {
+      await db.Brand.update(brand.id, { widget_key: '' });
       return Response.json({ ok: true });
     }
 

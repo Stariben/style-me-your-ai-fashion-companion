@@ -59,6 +59,10 @@
       "title": "Result retention (days)",
       "default": 30
     },
+    "widget_key": {
+      "type": "string",
+      "title": "Public website widget key"
+    },
     "api_key_hash": {
       "type": "string",
       "title": "API key SHA-256"
