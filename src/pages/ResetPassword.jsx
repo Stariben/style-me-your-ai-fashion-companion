@@ -67,7 +67,7 @@ export default function ResetPassword() {
   return (
     <AuthLayout icon={Lock} title={s.title} subtitle={s.subtitle}>
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+        <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
           {error}
         </div>
       )}
@@ -76,17 +76,17 @@ export default function ResetPassword() {
           <Label htmlFor="password">{s.newPass}</Label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
-            <Input id="password" type="password" autoComplete="new-password" autoFocus placeholder="••••••••" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="pl-10 h-12" required />
+            <Input id="password" type="password" autoComplete="new-password" autoFocus placeholder="••••••••" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="h-11 rounded-xl border-white/12 bg-white/[0.04] pl-10 text-[15px]" required />
           </div>
         </div>
         <div className="space-y-2">
           <Label htmlFor="confirm">{s.confirmPass}</Label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
-            <Input id="confirm" type="password" autoComplete="new-password" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="pl-10 h-12" required />
+            <Input id="confirm" type="password" autoComplete="new-password" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="h-11 rounded-xl border-white/12 bg-white/[0.04] pl-10 text-[15px]" required />
           </div>
         </div>
-        <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+        <Button type="submit" className="btn-aurora w-full !rounded-xl !py-3.5 !text-base" disabled={loading}>
           {loading ? (
             <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{s.submitting}</>
           ) : s.submit}

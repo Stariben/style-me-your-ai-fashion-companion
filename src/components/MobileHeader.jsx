@@ -11,14 +11,16 @@ export default function MobileHeader() {
   if (!canGoBack) return null;
 
   return (
-    <div className="flex items-center gap-2 px-4 pt-4 pb-2 bg-background border-b border-border sticky top-0 z-40">
-      <button
-        onClick={() => navigate(-1)}
-        className="flex items-center justify-center h-11 w-11 -ml-2 rounded-xl hover:bg-muted transition-colors"
-        aria-label="Go back"
-      >
-        <ChevronLeft className="h-5 w-5 text-foreground" />
-      </button>
+    <div className="sticky top-0 z-40 border-b border-white/[0.07] bg-background/70 backdrop-blur-xl">
+      <div className="flex items-center px-4 py-2">
+        <button
+          onClick={() => navigate(-1)}
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-foreground transition-colors hover:bg-white/10"
+          aria-label="Go back"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+      </div>
     </div>
   );
 }

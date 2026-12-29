@@ -52,16 +52,16 @@ export default function TermsConsentModal({ userId }) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className="w-full max-w-lg bg-background rounded-t-3xl p-6 pb-10 shadow-2xl"
+            className="w-full max-w-lg rounded-t-3xl border-t border-white/10 bg-[#0e0b18] p-6 pb-10 shadow-2xl"
           >
             {/* Icon */}
-            <div className="flex justify-center mb-4">
-              <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <ShieldCheck className="h-6 w-6 text-primary" />
+            <div className="mb-4 flex justify-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-aurora-pink text-white shadow-[0_14px_34px_-16px_rgba(140,66,215,0.95)]">
+                <ShieldCheck className="h-5 w-5" />
               </div>
             </div>
 
-            <h2 className="text-xl font-bold text-center mb-2">
+            <h2 className="mb-2 text-center font-display text-xl font-semibold text-foreground">
               {t('consentModalTitle')}
             </h2>
             <p className="text-sm text-muted-foreground text-center mb-6 leading-relaxed">
@@ -105,7 +105,7 @@ export default function TermsConsentModal({ userId }) {
             <Button
               onClick={handleAccept}
               disabled={!checked || saving}
-              className="w-full h-12 rounded-2xl text-base font-semibold"
+              className="btn-aurora w-full !rounded-xl !py-3.5 !text-base disabled:opacity-40"
             >
               {t('consentAccept')}
             </Button>

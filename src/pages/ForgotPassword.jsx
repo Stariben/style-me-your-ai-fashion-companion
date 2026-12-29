@@ -65,12 +65,12 @@ export default function ForgotPassword() {
                 placeholder={s.placeholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-10 h-12"
+                className="h-11 rounded-xl border-white/12 bg-white/[0.04] pl-10 text-[15px]"
                 required
               />
             </div>
           </div>
-          <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+          <Button type="submit" className="btn-aurora w-full !rounded-xl !py-3.5 !text-base" disabled={loading}>
             {loading ? (
               <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{s.submitting}</>
             ) : s.submit}

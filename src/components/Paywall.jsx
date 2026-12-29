@@ -61,14 +61,14 @@ export default function Paywall({ onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 backdrop-blur-md sm:items-center"
     >
       <motion.div
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 60 }}
         transition={{ type: 'spring', damping: 25 }}
-        className="bg-card rounded-3xl w-full max-w-sm p-6 shadow-2xl relative"
+        className="surface relative w-full max-w-sm border-white/12 bg-[#120e1f] p-6 shadow-2xl"
       >
         {onClose && (
           <button onClick={onClose} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
@@ -78,10 +78,10 @@ export default function Paywall({ onClose }) {
 
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
-            <Sparkles className="h-7 w-7 text-primary" />
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-aurora-pink text-white shadow-[0_14px_34px_-16px_rgba(140,66,215,0.95)]">
+            <Sparkles className="h-6 w-6" />
           </div>
-          <h2 className="text-xl font-bold">{t('paywallTitle')}</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">{t('paywallTitle')}</h2>
           <p className="text-sm text-muted-foreground mt-1">{t('paywallSubtitle')}</p>
         </div>
 
@@ -90,14 +90,14 @@ export default function Paywall({ onClose }) {
           {PACKS.map((pack) => (
             <div
               key={pack.id}
-              className={`relative rounded-2xl border p-4 flex items-center justify-between ${
+              className={`relative flex items-center justify-between rounded-2xl border p-4 ${
                 pack.highlight
-                  ? 'border-primary bg-primary/5'
-                  : 'border-border bg-muted/30'
+                  ? 'border-primary/45 bg-gradient-to-r from-primary/20 to-aurora-pink/10'
+                  : 'border-white/10 bg-white/[0.04]'
               }`}
             >
               {pack.badge && (
-                <span className="absolute -top-2.5 left-4 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">
+                <span className="absolute -top-2.5 left-4 rounded-full bg-gradient-to-r from-primary to-aurora-pink px-2 py-0.5 text-[10px] font-bold text-white">
                   {pack.badge}
                 </span>
               )}

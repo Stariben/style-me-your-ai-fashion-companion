@@ -25,50 +25,54 @@ export default function FashionTips() {
   }, []);
 
   return (
-    <div className="min-h-screen pb-32 max-w-3xl mx-auto">
-      <div className="px-6 pt-8 pb-4">
-        <h1 className="text-2xl font-bold tracking-tight">{content.title}</h1>
+    <div className="mx-auto min-h-screen max-w-3xl px-5 pb-32">
+      <div className="pb-5 pt-8">
+        <span className="eyebrow mb-4">
+          <Sparkles className="h-3 w-3 text-aurora-pink" />
+          StyleMe
+        </span>
+        <h1 className="font-display text-[26px] font-bold leading-tight tracking-tight text-foreground">{content.title}</h1>
       </div>
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="px-6 pb-8"
+        className="pb-8"
       >
-        <p className="mb-8 p-5 glass bg-white/[0.04] border border-white/[0.12] rounded-2xl text-sm leading-relaxed">
+        <p className="surface-accent mb-8 p-5 text-sm leading-relaxed text-foreground/90">
           {content.intro}
         </p>
 
         {isAuthenticated && <StyleProfileSection copy={content.profile} />}
 
-        <div className="space-y-8 mb-8">
+        <div className="mb-8 space-y-10">
           {content.sections.map((section) => {
             const Icon = ICONS[section.icon];
             return (
               <section key={section.heading}>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <Icon className="h-4 w-4 text-primary" />
-                  </div>
-                  <h2 className="text-lg font-bold">{section.heading}</h2>
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-aurora-pink text-white">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <h2 className="font-display text-[18px] font-semibold text-foreground">{section.heading}</h2>
                 </div>
                 <img
                   src={IMAGES[section.icon]}
                   alt={section.heading}
                   loading="lazy"
-                  className="w-full aspect-[16/9] object-cover rounded-2xl mb-3 border border-white/10"
+                  className="mb-3 aspect-[16/9] w-full rounded-2xl border border-white/10 object-cover"
                 />
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {section.items.map((item) => (
                     <motion.div
                       key={item.title}
                       initial={{ opacity: 0, y: 8 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      className="p-4 rounded-2xl glass bg-white/[0.04] border border-white/[0.12]"
+                      className="surface p-4"
                     >
-                      <h3 className="text-sm font-semibold mb-1">{item.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                      <h3 className="mb-1 text-[13.5px] font-semibold text-foreground">{item.title}</h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -77,7 +81,7 @@ export default function FashionTips() {
           })}
         </div>
 
-        <Link to="/analyze" className="btn-aurora w-full justify-center !text-base !py-4">
+        <Link to="/analyze" className="btn-aurora w-full !text-base">
           <Sparkles className="h-5 w-5" />
           {content.cta}
         </Link>

@@ -27,10 +27,10 @@ function HistoryItemModal({ item, onClose }) {
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className="bg-background rounded-t-3xl max-h-[90vh] overflow-y-auto w-full max-w-2xl"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border-t border-white/10 bg-[#0e0b18]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 bg-background flex items-center justify-between px-6 pt-5 pb-3 border-b border-border">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0e0b18] px-6 pb-3 pt-5">
           <h2 className="font-bold text-lg">{t('analysisDetails')}</h2>
           <button onClick={onClose} className="h-9 w-9 rounded-full bg-muted flex items-center justify-center">
             <X className="h-4 w-4" />
@@ -96,10 +96,10 @@ function CompareView({ itemA, itemB, onClose, getScoreColor }) {
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-        className="bg-background rounded-t-3xl max-h-[92vh] overflow-y-auto w-full max-w-3xl"
+        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border-t border-white/10 bg-[#0e0b18]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-background flex items-center justify-between px-6 pt-5 pb-3 border-b border-border z-10">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0e0b18] px-6 pb-3 pt-5">
           <h2 className="font-bold text-lg">{t('sideBySide')}</h2>
           <button onClick={onClose} className="h-9 w-9 rounded-full bg-muted flex items-center justify-center">
             <X className="h-4 w-4" />
@@ -214,22 +214,22 @@ export default function History() {
   };
 
   return (
-    <div className="min-h-screen pb-32 max-w-3xl mx-auto">
-      <div className="px-6 pt-8 pb-4 flex items-start justify-between">
+    <div className="mx-auto min-h-screen max-w-3xl px-5 pb-32">
+      <div className="flex items-start justify-between gap-4 pb-5 pt-8">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t('historyTitle')}</h1>
-          <p className="text-sm text-muted-foreground mt-1">{t('historySubtitle')}</p>
+          <h1 className="font-display text-[26px] font-bold leading-tight tracking-tight text-foreground">{t('historyTitle')}</h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">{t('historySubtitle')}</p>
         </div>
         {!compareMode && !deleteMode && (
-          <div className="flex gap-2 mt-1">
+          <div className="mt-1 flex shrink-0 gap-2">
             {items.length >= 2 && (
-              <Button variant="outline" size="sm" className="rounded-xl gap-2" onClick={() => setCompareMode(true)}>
+              <Button variant="outline" size="sm" className="gap-2 rounded-xl border-white/12 bg-white/[0.04] hover:bg-white/10" onClick={() => setCompareMode(true)}>
                 <GitCompare className="h-4 w-4" />
-                {t('compare')}
+                <span className="hidden sm:inline">{t('compare')}</span>
               </Button>
             )}
             {items.length > 0 && (
-              <Button variant="outline" size="sm" className="rounded-xl border-destructive/30 text-destructive hover:bg-destructive/5" onClick={() => setDeleteMode(true)}>
+              <Button variant="outline" size="sm" className="rounded-xl border-destructive/25 bg-destructive/5 text-destructive hover:bg-destructive/10" onClick={() => setDeleteMode(true)}>
                 <Trash2 className="h-4 w-4" />
               </Button>
             )}
@@ -243,7 +243,7 @@ export default function History() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mx-6 mb-4 rounded-2xl bg-primary/10 border border-primary/20 p-4 flex items-center justify-between gap-3"
+            className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/10 p-4"
           >
             <p className="text-sm font-medium text-primary">
               {compareItems.length === 0 && t('select2')}
@@ -263,7 +263,7 @@ export default function History() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mx-6 mb-4 rounded-2xl bg-destructive/10 border border-destructive/20 p-4 flex items-center justify-between gap-3"
+            className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-4"
           >
             <p className="text-sm font-medium text-destructive">
               {deleteItems.length === 0 ? t('deleteSelectLabel') : t('deleteSelected', deleteItems.length)}
@@ -287,16 +287,16 @@ export default function History() {
       )}
 
       {!isLoading && items.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-3">
-          <div className="h-16 w-16 rounded-3xl bg-muted flex items-center justify-center">
-            <Clock className="h-7 w-7 text-muted-foreground" />
+        <div className="surface flex flex-col items-center justify-center gap-3 px-8 py-16 text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-primary/25 to-aurora-pink/10">
+            <Clock className="h-7 w-7 text-aurora-pink" />
           </div>
-          <p className="font-semibold">{t('noAnalysesYet')}</p>
-          <p className="text-sm text-muted-foreground">{t('noAnalysesMsg')}</p>
+          <p className="font-display text-base font-semibold text-foreground">{t('noAnalysesYet')}</p>
+          <p className="max-w-xs text-sm text-muted-foreground">{t('noAnalysesMsg')}</p>
         </div>
       )}
 
-      <div className="px-6 space-y-3">
+      <div className="space-y-2.5">
         {items.map((item, i) => {
           const isCompareSelected = compareItems.some((c) => c.id === item.id);
           const isDeleteSelected = deleteItems.some((d) => d.id === item.id);
@@ -312,9 +312,9 @@ export default function History() {
                 else if (deleteMode) toggleDeleteSelect(item);
                 else setSelected(item);
               }}
-              className={`w-full glass bg-white/[0.04] border rounded-2xl p-4 flex items-center gap-4 text-left cursor-pointer active:scale-[0.98] transition-all ${
+              className={`surface flex w-full cursor-pointer items-center gap-3.5 p-3.5 text-left transition-all active:scale-[0.985] ${
                 deleteMode && isDeleteSelected ? 'border-destructive ring-2 ring-destructive/20' :
-                compareMode && isCompareSelected ? 'border-primary ring-2 ring-primary/20' : 'border-white/[0.12]'
+                compareMode && isCompareSelected ? 'border-primary ring-2 ring-primary/20' : 'border-white/[0.09] hover:border-white/20'
               } ${compareMode && compareItems.length === 2 && !isCompareSelected ? 'opacity-40' : ''}`}
             >
               {(compareMode || deleteMode) && (
@@ -333,15 +333,15 @@ export default function History() {
                   <PrivateImg src={item.outfit_image} alt="" className="w-full h-full object-cover" />
                 </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold truncate">{item.verdict || '—'}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[14.5px] font-semibold text-foreground">{item.verdict || '—'}</p>
+                <p className="mt-0.5 text-[11.5px] text-muted-foreground">
                   {new Date(item.created_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                 </p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className={`text-lg font-bold ${getScoreColor(item.match_score)}`}>{item.match_score}</span>
-                {!compareMode && !deleteMode && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
+              <div className="flex shrink-0 items-center gap-2">
+                <span className={`font-display text-[19px] font-bold ${getScoreColor(item.match_score)}`}>{item.match_score}</span>
+                {!compareMode && !deleteMode && <ChevronRight className="h-4 w-4 text-muted-foreground/60" />}
               </div>
             </motion.div>
           );

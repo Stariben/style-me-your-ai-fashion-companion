@@ -9,44 +9,47 @@ export default function HeroSection({ onStartAnalysis }) {
 
   return (
     <section className="px-5 md:px-10">
-      <div className="mx-auto max-w-[1440px]">
-        <div className="grid items-center gap-12 py-12 md:py-[72px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[90px]">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="grid items-center gap-12 pb-4 pt-10 md:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.12 }}
+            transition={{ duration: 0.8, delay: 0.08 }}
           >
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.05] px-4 py-2 text-xs font-bold uppercase tracking-widest text-accent">
-              <Sparkles className="h-3 w-3" />
+            <span className="eyebrow mb-7">
+              <Sparkles className="h-3 w-3 text-aurora-pink" />
               {t('herobadge')}
             </span>
 
-            <h1 className="mb-7 max-w-[760px] text-[2.8rem] font-extrabold leading-[1.04] tracking-[-0.06em] sm:text-6xl lg:text-[82px]">
-              {t('heroHeadline1')}<br />
-              <span className="bg-gradient-to-r from-[#b46af3] to-aurora-pink bg-clip-text text-transparent">
-                {t('heroHeadline2')}
-              </span>
+            <h1 className="font-display mb-6 text-[2.75rem] font-bold leading-[0.98] text-foreground sm:text-[3.6rem] lg:text-[4.4rem]">
+              {t('heroHeadline1')}
+              <br />
+              <span className="gradient-text">{t('heroHeadline2')}</span>
             </h1>
 
-            <p className="mb-8 max-w-[540px] text-base leading-relaxed text-muted-foreground md:text-xl">
+            <p className="mb-9 max-w-[520px] text-base leading-relaxed text-muted-foreground md:text-[19px]">
               {t('heroSubtitle')}
             </p>
 
-            <button onClick={onStartAnalysis} className="btn-aurora">
-              {t('getStartedFree')}
-              <span className="text-[22px]">→</span>
-            </button>
-
-            <p className="mt-5 text-sm tracking-[0.15px] text-muted-foreground">
-              {t('pricingFreeNote')} · {t('pricingFreeDesc')}
-            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <button onClick={onStartAnalysis} className="btn-aurora group">
+                {t('getStartedFree')}
+                <span className="text-[20px] transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </button>
+              <div className="flex flex-col text-xs leading-relaxed text-muted-foreground">
+                <span className="font-semibold text-foreground/90">{t('pricingFreeNote')}</span>
+                <span>{t('pricingFreeDesc')}</span>
+              </div>
+            </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.28 }}
+            transition={{ duration: 0.9, delay: 0.22 }}
+            className="relative"
           >
+            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[42px] bg-gradient-to-br from-primary/25 via-transparent to-aurora-pink/20 blur-3xl" />
             <BeforeAfterDemo />
           </motion.div>
         </div>

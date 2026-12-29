@@ -63,7 +63,7 @@ export default function StyleProfileSection({ copy }) {
   const { profile, busy, error } = state;
 
   return (
-    <section className="mb-8 glass bg-white/[0.04] rounded-3xl p-5">
+    <section className="surface mb-8 p-5">
       <div className="flex items-center gap-3 mb-2">
         <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
           <UserRound className="h-4 w-4 text-primary" />

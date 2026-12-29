@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Shield } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { motion } from 'framer-motion';
+import InfoPageHeader from '@/components/info/InfoPageHeader';
 
 export default function PrivacyPolicy() {
   const navigate = useNavigate();
@@ -9,38 +10,32 @@ export default function PrivacyPolicy() {
   const sections = t('privacySections');
 
   return (
-    <div className="min-h-screen bg-background pb-12">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/50 flex items-center gap-3 px-5 py-3">
-        <button
-          onClick={() => navigate(-1)}
-          className="h-9 w-9 flex items-center justify-center rounded-xl hover:bg-muted transition-colors"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <div className="flex items-center gap-2">
-          <Shield className="h-4 w-4 text-primary" />
-          <span className="font-bold text-sm">{t('privacyPolicy')}</span>
-        </div>
-      </div>
+    <div className="min-h-screen pb-16">
+      <InfoPageHeader icon={Shield} title={t('privacyPolicy')} />
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="px-5 pt-6 pb-8 max-w-2xl mx-auto"
+        className="mx-auto max-w-3xl px-5 pb-8 pt-8"
       >
-        <p className="text-xs text-muted-foreground mb-6">{t('privacyLastUpdate')}</p>
+        <span className="eyebrow mb-5">
+          <Shield className="h-3 w-3 text-aurora-pink" />
+          {t('privacyLastUpdate')}
+        </span>
+        <h1 className="font-display mb-6 text-[28px] font-bold leading-[1.1] text-foreground md:text-[34px]">
+          {t('privacyPolicy')}
+        </h1>
 
         {/* Key commitment banner */}
-        <div className="mb-8 p-5 bg-primary/5 border border-primary/20 rounded-2xl flex items-start gap-3">
-          <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-          <p className="text-sm text-foreground leading-relaxed">
-            <span className="font-bold">{t('privacyKeyCommitment')} </span>
+        <div className="surface-accent mb-6 flex items-start gap-4 p-5">
+          <Shield className="mt-0.5 h-5 w-5 shrink-0 text-aurora-pink" />
+          <p className="text-sm leading-relaxed text-foreground">
+            <span className="font-semibold">{t('privacyKeyCommitment')} </span>
             {t('privacyKeyCommitmentText')}
           </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="surface divide-y divide-white/[0.06] p-6">
           {Array.isArray(sections) && sections.map((s, i) => (
             <motion.div
               key={i}
@@ -48,17 +43,20 @@ export default function PrivacyPolicy() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.04 }}
-              className="border-b border-border/50 pb-6 last:border-0"
+              className="py-5 first:pt-0 last:pb-0"
             >
-              <h2 className="text-sm font-bold text-foreground mb-2">{s.title}</h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">{s.content}</p>
+              <h2 className="mb-2 flex items-baseline gap-2.5 text-sm font-semibold text-foreground">
+                <span className="font-display text-[11px] text-aurora-pink/70">{String(i + 1).padStart(2, '0')}</span>
+                {s.title}
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">{s.content}</p>
             </motion.div>
           ))}
         </div>
 
         <button
           onClick={() => navigate(-1)}
-          className="mt-8 w-full flex items-center justify-center gap-2 border border-border rounded-xl h-11 text-sm font-medium hover:bg-muted transition-colors"
+          className="login-aurora mt-8 flex h-11 w-full items-center justify-center gap-2 !text-sm"
         >
           <ChevronLeft className="h-4 w-4" />
           {t('back')}

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Sparkles, Heart, Zap, Users } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { motion } from 'framer-motion';
+import InfoPageHeader from '@/components/info/InfoPageHeader';
 
 export default function About() {
   const navigate = useNavigate();
@@ -14,38 +15,31 @@ export default function About() {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-12">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/50 flex items-center gap-3 px-5 py-3">
-        <button
-          onClick={() => navigate(-1)}
-          className="h-9 w-9 flex items-center justify-center rounded-xl hover:bg-muted transition-colors"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-primary" />
-          <span className="font-bold text-sm">{t('aboutTitle')}</span>
-        </div>
-      </div>
+    <div className="min-h-screen pb-16">
+      <InfoPageHeader icon={Sparkles} title={t('aboutTitle')} />
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="px-5 pt-6 pb-8 max-w-2xl mx-auto"
+        className="mx-auto max-w-3xl px-5 pb-8 pt-8"
       >
+        <span className="eyebrow mb-5">StyleMe</span>
+        <h1 className="font-display mb-4 text-[28px] font-bold leading-[1.1] text-foreground md:text-[34px]">
+          {t('aboutTitle')}
+        </h1>
+
         {/* Brand banner */}
-        <div className="mb-8 p-5 bg-primary/5 border border-primary/20 rounded-2xl flex items-start gap-3">
-          <div className="h-10 w-10 rounded-xl overflow-hidden shrink-0">
-            <img src="/icons/icon-192.png" alt="StyleMe" className="w-full h-full object-cover" />
+        <div className="surface-accent mb-8 flex items-start gap-4 p-5">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/20">
+            <img src="/icons/icon-192.png" alt="StyleMe" className="h-full w-full object-cover" />
           </div>
-          <p className="text-sm text-foreground leading-relaxed pt-1">
-            <span className="font-bold">StyleMe — </span>
+          <p className="pt-0.5 text-sm leading-relaxed text-foreground">
+            <span className="font-semibold">StyleMe — </span>
             {t('aboutBannerText')}
           </p>
         </div>
 
-        <div className="space-y-6 mb-8">
+        <div className="surface mb-8 divide-y divide-white/[0.06] p-6">
           {[t('aboutP1'), t('aboutP2'), t('aboutP3'), t('aboutP4')].filter(Boolean).map((p, i) => (
             <motion.p
               key={i}
@@ -53,7 +47,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
-              className="text-sm text-muted-foreground leading-relaxed border-b border-border/50 pb-6 last:border-0"
+              className="py-4 text-sm leading-relaxed text-muted-foreground first:pt-0 last:pb-0"
             >
               {p}
             </motion.p>
@@ -61,27 +55,27 @@ export default function About() {
         </div>
 
         {/* Highlights */}
-        <div className="space-y-3 mb-8">
+        <div className="mb-8 grid gap-2.5 sm:grid-cols-3">
           {highlights.map(({ icon: Icon, label }, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="flex items-center gap-3 p-4 rounded-2xl border border-border bg-card"
+              className="surface flex items-start gap-3 p-4"
             >
-              <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <Icon className="h-4 w-4 text-primary" />
-              </div>
-              <p className="text-sm font-medium text-foreground">{label}</p>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-aurora-pink text-white">
+                <Icon className="h-4 w-4" />
+              </span>
+              <p className="pt-1 text-[13px] font-semibold leading-snug text-foreground">{label}</p>
             </motion.div>
           ))}
         </div>
 
         <button
           onClick={() => navigate(-1)}
-          className="w-full flex items-center justify-center gap-2 border border-border rounded-xl h-11 text-sm font-medium hover:bg-muted transition-colors"
+          className="login-aurora flex h-11 w-full items-center justify-center gap-2 !text-sm"
         >
           <ChevronLeft className="h-4 w-4" />
           {t('back')}
