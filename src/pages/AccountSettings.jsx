@@ -1,48 +1,23 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trash2, UserCircle, LogOut, Clock, Shield, Mail, CheckCircle2, X, ChevronRight } from 'lucide-react';
+import { UserCircle, LogOut, Clock, Shield, Mail, CheckCircle2, X, ChevronRight } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
 import { useAuth } from '@/lib/AuthContext';
 import { motion } from 'framer-motion';
+import AccountDataSection from '@/components/AccountDataSection';
 
 export default function AccountSettings() {
   const { user } = useAuth();
   const { t } = useLang();
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleted, setDeleted] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
   const [contactForm, setContactForm] = useState({ subject: '', message: '' });
   const [sendingContact, setSendingContact] = useState(false);
   const [contactSent, setContactSent] = useState(false);
   const navigate = useNavigate();
-
-  const handleDeleteAccount = async () => {
-    setIsDeleting(true);
-    try {
-      await base44.functions.invoke('sendContactEmail', { type: 'delete', subject: '', message: '' });
-      setDeleted(true);
-    } catch (err) {
-
-      alert(t('contactError') || 'Erreur, réessayez plus tard');
-    } finally {
-      setIsDeleting(false);
-    }
-  };
 
   const handleLogout = () => base44.auth.logout('/');
 
@@ -65,21 +40,6 @@ export default function AccountSettings() {
       setSendingContact(false);
     }
   };
-
-  if (deleted) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-5 px-8 text-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-400/25 bg-emerald-400/10">
-          <CheckCircle2 className="h-9 w-9 text-emerald-400" />
-        </div>
-        <div>
-          <h2 className="text-xl font-bold">{t('deletionRequestedTitle')}</h2>
-          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{t('deletionRequestedMsg')}</p>
-        </div>
-        <Button variant="outline" className="rounded-xl" onClick={handleLogout}>{t('logOut')}</Button>
-      </div>
-    );
-  }
 
   const menuItems = [
     { icon: Shield, label: t('privacyPolicy'), onClick: () => navigate('/privacy') },
@@ -134,46 +94,7 @@ export default function AccountSettings() {
         ))}
       </motion.div>
 
-      {/* Danger zone */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="mt-4"
-      >
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <button className="flex w-full items-center gap-3 rounded-2xl border border-destructive/25 bg-destructive/[0.07] px-4 py-3.5 text-left transition-colors hover:bg-destructive/[0.12]">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-destructive/25 bg-destructive/10">
-                <Trash2 className="h-4 w-4 text-destructive" />
-              </span>
-              <span className="flex-1 text-sm font-semibold text-destructive">{t('deleteAccount')}</span>
-              <ChevronRight className="h-4 w-4 text-destructive/40" />
-            </button>
-          </AlertDialogTrigger>
-          <AlertDialogContent className="rounded-2xl mx-4">
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t('deleteAccountTitle')}</AlertDialogTitle>
-              <AlertDialogDescription asChild>
-                <div className="space-y-2 text-sm text-muted-foreground">
-                  <p>{t('deleteAccountDesc')}</p>
-                  <p className="font-medium text-foreground">{t('deleteAccount30days')}</p>
-                </div>
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel className="rounded-xl">{t('cancel')}</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={handleDeleteAccount}
-                disabled={isDeleting}
-                className="rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              >
-                {isDeleting ? t('deleting') : t('sendDeletionRequest')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </motion.div>
+      <AccountDataSection />
 
       {/* Contact form sheet */}
       {showContactForm && (
