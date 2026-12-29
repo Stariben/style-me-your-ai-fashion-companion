@@ -43,6 +43,8 @@ export default function Paywall({ onClose }) {
       const origin = window.location.origin;
       const res = await base44.functions.invoke('stripeCheckout', {
         packId,
+        waiverAccepted: waived,
+        waiverLang: lang,
         successUrl: `${origin}/analyze?payment=success`,
         cancelUrl: `${origin}/analyze?payment=cancel`,
       });

@@ -1,0 +1,60 @@
+{
+  "name": "WithdrawalWaiver",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "title": "User ID"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "User email"
+    },
+    "pack_id": {
+      "type": "string",
+      "title": "Pack"
+    },
+    "session_id": {
+      "type": "string",
+      "title": "Stripe checkout session ID"
+    },
+    "accepted_at": {
+      "type": "string",
+      "title": "Accepted at (ISO)"
+    },
+    "text_lang": {
+      "type": "string",
+      "title": "Language of the accepted text"
+    },
+    "ip": {
+      "type": "string",
+      "title": "IP address"
+    }
+  },
+  "required": [
+    "user_id",
+    "accepted_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

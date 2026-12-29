@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { packId, successUrl, cancelUrl, action, sessionId } = await req.json();
+    const { packId, successUrl, cancelUrl, action, sessionId, waiverAccepted, waiverLang } = await req.json();
 
     // Post-payment confirmation: verify the session with Stripe and grant credits once (idempotent with the webhook)
     if (action === 'confirm') {
@@ -53,6 +53,11 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'URLs de redirection invalides' }, { status: 400 });
     }
 
+    if (waiverAccepted !== true) {
+      return Response.json({ error: 'Renonciation au droit de rétractation requise' }, { status: 400 });
+    }
+    const acceptedAt = new Date().toISOString();
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [{ price: pack.priceId, quantity: 1 }],
@@ -65,7 +70,18 @@ Deno.serve(async (req) => {
         user_email: user.email,
         pack_id: packId,
         credits: String(pack.credits),
+        withdrawal_waiver_at: acceptedAt,
       },
+    });
+
+    await base44.asServiceRole.entities.WithdrawalWaiver.create({
+      user_id: user.id,
+      user_email: user.email,
+      pack_id: packId,
+      session_id: session.id,
+      accepted_at: acceptedAt,
+      text_lang: ['fr', 'en', 'es', 'ru', 'zh', 'pt'].includes(waiverLang) ? waiverLang : 'fr',
+      ip: (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 45),
     });
 
     return Response.json({ url: session.url });
