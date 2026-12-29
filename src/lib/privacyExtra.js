@@ -27,3 +27,36 @@ const EXTRA = {
 };
 
 export const privacyExtra = (lang) => EXTRA[lang] || EXTRA.fr;
+
+// Replacements for section 6 (retention, index 5) and section 8 (account deletion, index 7).
+const FIXES = {
+  fr: {
+    5: { title: "6. Conservation des données", content: "Vos photos et analyses sont conservées tant que votre compte est actif ou jusqu'à leur suppression manuelle. Lorsque vous supprimez votre compte, vos données (compte, analyses, historique, crédits, profil de style, fichiers) sont supprimées immédiatement. Seules les preuves de renonciation au droit de rétractation sont conservées pendant la durée légale (voir section 10)." },
+    7: { title: "8. Suppression et export de vos données", content: "Depuis « Paramètres du compte », vous pouvez à tout moment exporter vos données (fichier JSON) et supprimer votre compte. La suppression est immédiate, définitive et irréversible." },
+  },
+  en: {
+    5: { title: "6. Data Retention", content: "Your photos and analyses are kept while your account is active or until you delete them. When you delete your account, your data (account, analyses, history, credits, style profile, files) is deleted immediately. Only withdrawal-waiver proofs are kept for the statutory period (see section 10)." },
+    7: { title: "8. Deleting and exporting your data", content: "From Account Settings you can export your data (JSON file) and delete your account at any time. Deletion is immediate, final and irreversible." },
+  },
+  es: {
+    5: { title: "6. Conservación de datos", content: "Tus fotos y análisis se conservan mientras tu cuenta esté activa o hasta que los elimines. Al eliminar tu cuenta, tus datos (cuenta, análisis, historial, créditos, perfil de estilo, archivos) se eliminan de inmediato. Solo se conservan las pruebas de renuncia al desistimiento durante el plazo legal (véase la sección 10)." },
+    7: { title: "8. Eliminación y exportación de tus datos", content: "Desde los ajustes de la cuenta puedes exportar tus datos (archivo JSON) y eliminar tu cuenta en cualquier momento. La eliminación es inmediata, definitiva e irreversible." },
+  },
+  ru: {
+    5: { title: "6. Хранение данных", content: "Ваши фото и анализы хранятся, пока аккаунт активен или пока вы их не удалите. При удалении аккаунта ваши данные (аккаунт, анализы, история, кредиты, стилевой профиль, файлы) удаляются немедленно. На законный срок сохраняются только подтверждения отказа от права на возврат (см. раздел 10)." },
+    7: { title: "8. Удаление и экспорт данных", content: "В настройках аккаунта вы можете в любой момент экспортировать данные (файл JSON) и удалить аккаунт. Удаление происходит немедленно и необратимо." },
+  },
+  zh: {
+    5: { title: "6. 数据保留", content: "只要账户处于活跃状态或在您手动删除之前，您的照片和分析将被保留。删除账户后，您的数据（账户、分析、历史、额度、风格档案、文件）将被立即删除。仅在法定期限内保留放弃撤销权的证明（见第10节）。" },
+    7: { title: "8. 删除和导出您的数据", content: "您可以随时在账户设置中导出数据（JSON 文件）并删除账户。删除立即生效，且不可恢复。" },
+  },
+  pt: {
+    5: { title: "6. Retenção de dados", content: "As suas fotos e análises são conservadas enquanto a conta estiver ativa ou até as eliminar. Ao eliminar a conta, os seus dados (conta, análises, histórico, créditos, perfil de estilo, ficheiros) são eliminados de imediato. Apenas as provas de renúncia ao direito de livre resolução são conservadas pelo prazo legal (ver secção 10)." },
+    7: { title: "8. Eliminação e exportação dos seus dados", content: "Nas definições da conta pode exportar os seus dados (ficheiro JSON) e eliminar a conta a qualquer momento. A eliminação é imediata, definitiva e irreversível." },
+  },
+};
+
+export const applyPrivacyFixes = (lang, sections) => {
+  const f = FIXES[lang] || FIXES.fr;
+  return sections.map((s, i) => f[i] || s);
+};

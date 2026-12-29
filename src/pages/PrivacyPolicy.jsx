@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Shield } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
-import { privacyExtra } from '@/lib/privacyExtra';
+import { privacyExtra, applyPrivacyFixes } from '@/lib/privacyExtra';
 import { motion } from 'framer-motion';
 import InfoPageHeader from '@/components/info/InfoPageHeader';
 
@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const base = t('privacySections');
-  const sections = Array.isArray(base) ? [...base, ...privacyExtra(lang)] : base;
+  const sections = Array.isArray(base) ? [...applyPrivacyFixes(lang, base), ...privacyExtra(lang)] : base;
 
   return (
     <div className="min-h-screen pb-16">
