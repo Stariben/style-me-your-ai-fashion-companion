@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { authText } from "@/lib/authTexts";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -98,12 +99,15 @@ export default function Register() {
   const { lang } = useLang();
   const s = REGISTER_STRINGS[lang] || REGISTER_STRINGS.fr;
 
-  const [email, setEmail] = useState("");
+  // Set when coming from the login page to finish email verification
+  const verifyEmail = useLocation().state?.verifyEmail;
+
+  const [email, setEmail] = useState(verifyEmail || "");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showOtp, setShowOtp] = useState(false);
+  const [showOtp, setShowOtp] = useState(Boolean(verifyEmail));
   const [otpCode, setOtpCode] = useState("");
 
   const handleSubmit = async (e) => {
@@ -118,7 +122,7 @@ export default function Register() {
       await base44.auth.register({ email, password });
       setShowOtp(true);
     } catch {
-      setError("Erreur lors de la création du compte");
+      setError(authText(lang, "register"));
     } finally {
       setLoading(false);
     }
@@ -134,7 +138,7 @@ export default function Register() {
       }
       window.location.href = safeReturnTo();
     } catch {
-      setError("Code de vérification invalide");
+      setError(authText(lang, "code"));
     } finally {
       setLoading(false);
     }
@@ -146,7 +150,7 @@ export default function Register() {
       await base44.auth.resendOtp(email);
       toast({ title: s.resend });
     } catch {
-      setError("Erreur lors du renvoi du code");
+      setError(authText(lang, "resend"));
     }
   };
 
@@ -207,7 +211,7 @@ export default function Register() {
       footer={
         <>
           {s.hasAccount}{" "}
-          <Link to="/login" className="text-primary font-medium hover:underline">
+          <Link to={`/login${window.location.search}`} className="text-primary font-medium hover:underline">
             {s.login}
           </Link>
         </>

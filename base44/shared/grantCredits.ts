@@ -54,7 +54,7 @@ export async function grantSessionCredits(base44: any, session: any): Promise<st
     }
     const marker = await db.ProcessedStripeSession.create({ session_id: session.id });
     try {
-      const rec = await getCreditsRecord(db, user.id);
+      const rec = await getCreditsRecord(db, user.id, user.email);
       await db.UserCredits.update(rec.id, { analysis_credits: (rec.analysis_credits || 0) + credits });
     } catch (err) {
       await db.ProcessedStripeSession.delete(marker.id).catch(() => {});

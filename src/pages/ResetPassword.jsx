@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Lock, Loader2, AlertTriangle } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import { useLang } from "@/lib/i18n";
+import { authText } from "@/lib/authTexts";
 
 const STRINGS = {
   fr: { title: "Nouveau mot de passe", subtitle: "Entrez votre nouveau mot de passe", newPass: "Nouveau mot de passe", confirmPass: "Confirmer le mot de passe", mismatch: "Les mots de passe ne correspondent pas", submit: "Réinitialiser", submitting: "Réinitialisation...", invalidTitle: "Lien invalide", invalidSubtitle: "Ce lien de réinitialisation est manquant ou invalide", invalidText: "Le lien que vous avez utilisé semble incomplet. Demandez un nouvel email de réinitialisation.", requestNew: "Demander un nouveau lien" },
@@ -41,7 +42,7 @@ export default function ResetPassword() {
       await base44.auth.resetPassword({ resetToken, newPassword });
       window.location.href = "/login";
     } catch {
-      setError("Erreur lors de la réinitialisation");
+      setError(authText(lang, "reset"));
     } finally {
       setLoading(false);
     }

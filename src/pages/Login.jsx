@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { authText } from "@/lib/authTexts";
 import { base44 } from "@/api/base44Client";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,10 +42,17 @@ export default function Login() {
       await base44.auth.loginViaEmailPassword(email, password);
       window.location.href = safeReturnTo();
     } catch {
-      setError("Email ou mot de passe invalide");
+      setError(authText(lang, "login"));
     } finally {
       setLoading(false);
     }
+  };
+
+  // Lets someone who left sign-up before entering the code finish verification
+  const navigate = useNavigate();
+  const handleVerifyEmail = async () => {
+    await base44.auth.resendOtp(email).catch(() => {});
+    navigate(`/register${window.location.search}`, { state: { verifyEmail: email } });
   };
 
   const dest = safeReturnTo();
@@ -59,7 +67,7 @@ export default function Login() {
       footer={
         <>
           {s.noAccount}{" "}
-          <Link to="/register" className="font-semibold text-primary hover:underline">
+          <Link to={`/register${window.location.search}`} className="font-semibold text-primary hover:underline">
             {s.register}
           </Link>
         </>
@@ -91,6 +99,11 @@ export default function Login() {
         {error && (
           <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-center text-sm text-destructive">
             {error}
+            {email && (
+              <button type="button" onClick={handleVerifyEmail} className="mt-2 block w-full font-semibold text-primary underline">
+                {authText(lang, "verifyEmail")}
+              </button>
+            )}
           </div>
         )}
 

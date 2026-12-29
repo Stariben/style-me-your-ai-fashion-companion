@@ -1,0 +1,40 @@
+{
+  "name": "FreeUsage",
+  "type": "object",
+  "properties": {
+    "email_hash": {
+      "type": "string",
+      "title": "SHA-256 of the email of a deleted account"
+    },
+    "free_analyses_used": {
+      "type": "number",
+      "title": "Free analyses already used",
+      "default": 0
+    }
+  },
+  "required": [
+    "email_hash"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

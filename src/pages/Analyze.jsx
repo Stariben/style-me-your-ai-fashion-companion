@@ -136,8 +136,13 @@ export default function Analyze() {
       const res = await base44.entities.UserCredits.filter({ user_id: me.id }, { limit: 1 });
       setUserData(res.items[0] || { analysis_credits: 0, free_analyses_used: 0 });
     },
-    onError: (err) => {
-      if (err.response?.data?.needsPayment) setShowPaywall(true);
+    onError: async (err) => {
+      if (!err.response?.data?.needsPayment) return;
+      setShowPaywall(true);
+      // Refresh the counter: the server may know of free analyses used before
+      const me = await base44.auth.me();
+      const res = await base44.entities.UserCredits.filter({ user_id: me.id }, { limit: 1 });
+      if (res.items[0]) setUserData(res.items[0]);
     },
   });
 

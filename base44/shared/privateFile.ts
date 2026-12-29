@@ -11,7 +11,7 @@ export async function privatize(base44: any, url: string | null | undefined, use
   if (!r.ok) throw new Error(`privatize fetch failed: ${r.status}`);
   const file = new File([await r.arrayBuffer()], 'image.png', { type: r.headers.get('content-type') || 'image/png' });
   const up = await base44.asServiceRole.integrations.Core.UploadPrivateFile({ file });
-  if (userId) await base44.asServiceRole.entities.UserFile.create({ user_id: userId, file_uri: up.file_uri });
+  if (userId) await base44.asServiceRole.entities.UserFile.create({ user_id: userId, file_uri: up.file_uri, source: 'generated' });
   return up.file_uri;
 }
 

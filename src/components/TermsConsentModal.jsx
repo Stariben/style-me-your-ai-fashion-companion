@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useLang } from '@/lib/i18n';
 import { base44 } from '@/api/base44Client';
 import { ShieldCheck } from 'lucide-react';
 
-const CONSENT_KEY = 'styleme_terms_accepted';
+// The modal steps aside on these pages so their content can be read
+const READABLE_PATHS = ['/terms', '/privacy'];
 
 export default function TermsConsentModal({ userId }) {
   const { t } = useLang();
@@ -16,20 +17,20 @@ export default function TermsConsentModal({ userId }) {
 
   const [saving, setSaving] = useState(false);
 
+  const { pathname } = useLocation();
+
+  // Always ask the server: it knows the current terms version
   useEffect(() => {
     if (!userId) return;
-    if (localStorage.getItem(`${CONSENT_KEY}_${userId}`)) return;
-    base44.functions.invoke('termsConsent', { action: 'get' }).then((res) => {
-      if (res.data?.accepted) localStorage.setItem(`${CONSENT_KEY}_${userId}`, '1');
-      else setVisible(true);
-    }).catch(() => setVisible(true));
+    base44.functions.invoke('termsConsent', { action: 'get' })
+      .then((res) => setVisible(!res.data?.accepted))
+      .catch(() => setVisible(true));
   }, [userId]);
 
   const handleAccept = async () => {
     setSaving(true);
     try {
       await base44.functions.invoke('termsConsent', { action: 'accept' });
-      localStorage.setItem(`${CONSENT_KEY}_${userId}`, '1');
       setVisible(false);
     } catch {
       alert(t('errorOccurred'));
@@ -40,7 +41,7 @@ export default function TermsConsentModal({ userId }) {
 
   return createPortal(
     <AnimatePresence>
-      {visible && (
+      {visible && !READABLE_PATHS.includes(pathname) && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

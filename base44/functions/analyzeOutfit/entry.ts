@@ -39,9 +39,9 @@ Deno.serve(async (req) => {
     if (!isValidImageRef(personImg) || !isValidImageRef(outfitImg)) {
       return Response.json({ error: 'Images invalides' }, { status: 400 });
     }
-    // Private files must belong to the caller (blocks using another user's photo)
+    // Only the caller's own files are accepted (no other user's photo, no arbitrary web address)
     for (const ref of [personImg, outfitImg]) {
-      if (!ref.startsWith('https://') && !(await ownsFile(base44, user.id, ref))) {
+      if (!(await ownsFile(base44, user.id, ref))) {
         return Response.json({ error: 'Images invalides' }, { status: 403 });
       }
     }
@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
       await base44.asServiceRole.entities.AnalysisLock.delete(lock.id);
       return Response.json({ error: 'Utilisateur introuvable' }, { status: 404 });
     }
-    const creditsRec = await getCreditsRecord(base44.asServiceRole.entities, user.id);
+    const creditsRec = await getCreditsRecord(base44.asServiceRole.entities, user.id, user.email);
     const freeUsed = creditsRec.free_analyses_used || 0;
     const paidCredits = creditsRec.analysis_credits || 0;
     const canUse = freeUsed < FREE_ANALYSES_MAX || paidCredits > 0;

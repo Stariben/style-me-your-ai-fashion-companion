@@ -9,6 +9,10 @@
     "file_uri": {
       "type": "string",
       "title": "Private file URI"
+    },
+    "source": {
+      "type": "string",
+      "title": "Origin (upload / generated)"
     }
   },
   "required": [

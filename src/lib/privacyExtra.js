@@ -56,7 +56,21 @@ const FIXES = {
   },
 };
 
+// Appended to section 6: what is kept to stop free analyses being reset.
+const ANTI_ABUSE = {
+  fr: " Pour éviter les abus, nous conservons aussi une empreinte (hachage) de votre adresse email et le nombre d'analyses gratuites utilisées.",
+  en: " To prevent abuse, we also keep a hash of your email address and the number of free analyses used.",
+  es: " Para evitar abusos, también conservamos una huella (hash) de tu dirección de email y el número de análisis gratuitos usados.",
+  ru: " Для защиты от злоупотреблений мы также храним хеш вашего email и число использованных бесплатных анализов.",
+  zh: " 为防止滥用，我们还会保留您邮箱地址的哈希值以及已使用的免费分析次数。",
+  pt: " Para evitar abusos, conservamos também um resumo criptográfico (hash) do seu email e o número de análises gratuitas utilizadas.",
+};
+
 export const applyPrivacyFixes = (lang, sections) => {
   const f = FIXES[lang] || FIXES.fr;
-  return sections.map((s, i) => f[i] || s);
+  const extra = ANTI_ABUSE[lang] || ANTI_ABUSE.fr;
+  return sections.map((s, i) => {
+    const section = f[i] || s;
+    return i === 5 ? { ...section, content: section.content + extra } : section;
+  });
 };

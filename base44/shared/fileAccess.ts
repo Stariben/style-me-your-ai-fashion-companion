@@ -1,8 +1,8 @@
 // Ownership of private files: a file_uri may only be read/used by the user it belongs to.
 const items = (r: any) => (Array.isArray(r) ? r : r?.items ?? []);
 
-export async function recordOwner(base44: any, userId: string, fileUri: string) {
-  await base44.asServiceRole.entities.UserFile.create({ user_id: userId, file_uri: fileUri });
+export async function recordOwner(base44: any, userId: string, fileUri: string, source = 'upload') {
+  await base44.asServiceRole.entities.UserFile.create({ user_id: userId, file_uri: fileUri, source });
 }
 
 export async function ownsFile(base44: any, userId: string, fileUri: string): Promise<boolean> {

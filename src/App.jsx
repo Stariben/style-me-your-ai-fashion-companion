@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { AnimatePresence } from 'framer-motion';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import LoginRedirect from '@/components/LoginRedirect';
 import { NavigationProvider } from '@/lib/NavigationContext';
 import PageNotFound from './lib/PageNotFound';
 import Home from './pages/Home';
@@ -82,7 +83,7 @@ const AuthenticatedApp = () => {
           <Route path="/example" element={<PageTransition><ExampleResult /></PageTransition>} />
 
           {/* Protected routes */}
-          <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+          <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
             <Route path="/analyze" element={<PageTransition><MobileHeader /><Analyze /></PageTransition>} />
             <Route path="/account" element={<PageTransition><MobileHeader /><AccountSettings /></PageTransition>} />
             <Route path="/history" element={<PageTransition><MobileHeader /><History /></PageTransition>} />

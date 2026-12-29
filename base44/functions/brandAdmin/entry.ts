@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { sha256, newApiKey, SHOP_RE, publicBrand, monthStartIso } from '../../shared/brand.ts';
 import { isInvited, listInvites, addInvite, removeInvite } from '../../shared/brandInvite.ts';
+import { encryptToken, decryptToken } from '../../shared/tokenCrypto.ts';
 
 const API_VERSION = '2024-10';
 
@@ -17,8 +18,9 @@ async function syncCatalog(db: any, brand: any) {
     const storeUrl = (brand.store_url || base).replace(/\/$/, '');
     const products: any[] = [];
     let url: string | null = `${base}/admin/api/${API_VERSION}/products.json?limit=250&status=active`;
+    const token = await decryptToken(brand.shop_token);
     while (url && products.length < 2000) {
-      const r = await shopifyGet(url, brand.shop_token);
+      const r = await shopifyGet(url, token);
       const j = await r.json();
       products.push(...(j.products || []));
       const m = (r.headers.get('link') || '').match(/<([^>]+)>;\s*rel="next"/);
@@ -156,6 +158,7 @@ export default async function (req: Request) {
       return Response.json({ brand: publicBrand(brand) });
     }
 
+    if (!brand && action === 'get') return Response.json({ brand: null });
     if (!brand) return Response.json({ error: 'Créez d\'abord votre espace marque' }, { status: 404 });
 
     if (action === 'get') {
@@ -176,7 +179,7 @@ export default async function (req: Request) {
       if (shopRes instanceof Error) return Response.json({ error: shopRes.message }, { status: 400 });
       const shop = (await shopRes.json()).shop || {};
       brand = await db.Brand.update(brand.id, {
-        shop_domain: domain, shop_token: token, store_url: storeUrl.replace(/\/$/, ''), currency: shop.currency || '', platform: 'shopify',
+        shop_domain: domain, shop_token: await encryptToken(token), store_url: storeUrl.replace(/\/$/, ''), currency: shop.currency || '', platform: 'shopify',
       });
       brand = await syncCatalog(db, brand);
       return Response.json({ brand: publicBrand(brand) });

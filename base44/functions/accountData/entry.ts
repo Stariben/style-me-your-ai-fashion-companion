@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { rememberFreeUsage } from '../../shared/credits.ts';
 
 const asList = (r) => (Array.isArray(r) ? r : r?.items ?? []);
 
@@ -41,6 +42,7 @@ Deno.serve(async (req) => {
       const [analyses, credits, styleProfiles, files, consents] = await Promise.all([
         history(), byUser('UserCredits'), byUser('StyleProfile'), byUser('UserFile'), byUser('TermsConsent'),
       ]);
+      await rememberFreeUsage(db, user.email, Math.max(0, ...credits.map((c) => c.free_analyses_used || 0)));
       const brands = asList(await db.Brand.filter({ owner_id: user.id }, '-created_date', 20));
       for (const b of brands) {
         await db.BrandProduct.deleteMany({ brand_id: b.id });

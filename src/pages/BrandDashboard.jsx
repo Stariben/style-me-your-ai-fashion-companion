@@ -18,9 +18,7 @@ export default function BrandDashboard() {
   const isAdmin = user?.role === 'admin';
   const { data, isLoading, error } = useQuery({
     queryKey: ['brand'],
-    queryFn: async () => {
-      try { return await brandAdmin('get'); } catch (e) { return { brand: null }; }
-    },
+    queryFn: () => brandAdmin('get'),
   });
   const refresh = () => qc.invalidateQueries({ queryKey: ['brand'] });
   const brand = data?.brand;
@@ -44,6 +42,12 @@ export default function BrandDashboard() {
         )}
 
         {isLoading && <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-primary" />}
+        {error && (
+          <div className="surface p-5 text-center text-sm">
+            <p className="text-destructive">Impossible de charger votre espace marque.</p>
+            <button onClick={refresh} className="mt-3 font-semibold text-primary underline">Réessayer</button>
+          </div>
+        )}
         {data?.invited === false && <BrandInviteOnly />}
         {!isLoading && !brand && !error && data?.invited !== false && <BrandSetupForm brand={null} onSaved={refresh} />}
         {brand && (
