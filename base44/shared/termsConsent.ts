@@ -1,4 +1,4 @@
-export const TERMS_VERSION = '2026-04';
+export const TERMS_VERSION = '2026-12';
 
 // Returns true when the user has an accepted consent record for the current terms version.
 export async function hasAcceptedTerms(base44: any, userId: string): Promise<boolean> {

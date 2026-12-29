@@ -3,11 +3,12 @@ import { ChevronLeft, FileText } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 import InfoPageHeader from '@/components/info/InfoPageHeader';
+import { legalDocs } from '@/lib/legalDocs';
 
 export default function TermsAndConditions() {
   const navigate = useNavigate();
-  const { t } = useLang();
-  const sections = t('termsSections');
+  const { t, lang } = useLang();
+  const doc = legalDocs(lang).terms;
 
   return (
     <div className="min-h-screen pb-16">
@@ -20,7 +21,7 @@ export default function TermsAndConditions() {
       >
         <span className="eyebrow mb-5">
           <FileText className="h-3 w-3 text-aurora-pink" />
-          {t('termsLastUpdate')}
+          {doc.updated}
         </span>
         <h1 className="font-display mb-6 text-[28px] font-bold leading-[1.1] text-foreground md:text-[34px]">
           {t('termsTitle')}
@@ -30,13 +31,13 @@ export default function TermsAndConditions() {
         <div className="surface-accent mb-6 flex items-start gap-4 p-5">
           <FileText className="mt-0.5 h-5 w-5 shrink-0 text-aurora-pink" />
           <p className="text-sm leading-relaxed text-foreground">
-            <span className="font-semibold">{t('termsIntroTitle')} </span>
-            {t('termsIntroText')}
+            <span className="font-semibold">{doc.introTitle} </span>
+            {doc.intro}
           </p>
         </div>
 
         <div className="surface divide-y divide-white/[0.06] p-6">
-          {Array.isArray(sections) && sections.map((section, i) => (
+          {doc.sections.map((section, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 8 }}
