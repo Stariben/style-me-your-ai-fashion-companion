@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserCircle, LogOut, Clock, Shield, Mail, CheckCircle2, X, ChevronRight, Store } from 'lucide-react';
+import useBrandAccess from '@/hooks/useBrandAccess';
 import { useLang } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
@@ -13,7 +14,7 @@ import AccountDataSection from '@/components/AccountDataSection';
 export default function AccountSettings() {
   const { user } = useAuth();
   const { t, lang } = useLang();
-  const isAdmin = user?.role === 'admin';
+  const hasBrandAccess = useBrandAccess();
   const [showContactForm, setShowContactForm] = useState(false);
   const [contactForm, setContactForm] = useState({ subject: '', message: '' });
   const [sendingContact, setSendingContact] = useState(false);
@@ -45,7 +46,7 @@ export default function AccountSettings() {
   const brandLabels = { fr: 'Espace marques', en: 'Brand space', es: 'Espacio de marcas', ru: 'Кабинет брендов', zh: '品牌专区', pt: 'Espaço de marcas' };
 
   const menuItems = [
-    ...(isAdmin ? [{ icon: Store, label: brandLabels[lang] || brandLabels.fr, onClick: () => navigate('/brand') }] : []),
+    ...(hasBrandAccess ? [{ icon: Store, label: brandLabels[lang] || brandLabels.fr, onClick: () => navigate('/brand') }] : []),
     { icon: Shield, label: t('privacyPolicy'), onClick: () => navigate('/privacy') },
     { icon: Clock, label: t('analysisHistory'), onClick: () => navigate('/history') },
     { icon: Mail, label: t('contactUs'), onClick: () => setShowContactForm(true) },

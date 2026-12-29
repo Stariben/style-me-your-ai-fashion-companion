@@ -9,7 +9,7 @@ import BrandJobsStep from '@/components/brand/BrandJobsStep';
 import BrandDocs from '@/components/brand/BrandDocs';
 import BrandWidgetStep from '@/components/brand/BrandWidgetStep';
 import BrandAdminPanel from '@/components/brand/BrandAdminPanel';
-import { Navigate } from 'react-router-dom';
+import BrandInviteOnly from '@/components/brand/BrandInviteOnly';
 import { useAuth } from '@/lib/AuthContext';
 
 export default function BrandDashboard() {
@@ -17,7 +17,6 @@ export default function BrandDashboard() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const { data, isLoading, error } = useQuery({
-    enabled: isAdmin,
     queryKey: ['brand'],
     queryFn: async () => {
       try { return await brandAdmin('get'); } catch (e) { return { brand: null }; }
@@ -25,8 +24,6 @@ export default function BrandDashboard() {
   });
   const refresh = () => qc.invalidateQueries({ queryKey: ['brand'] });
   const brand = data?.brand;
-
-  if (user && !isAdmin) return <Navigate to="/account" replace />;
 
   return (
     <div className="min-h-screen px-5 pb-32 pt-8">
@@ -47,7 +44,8 @@ export default function BrandDashboard() {
         )}
 
         {isLoading && <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-primary" />}
-        {!isLoading && !brand && !error && <BrandSetupForm brand={null} onSaved={refresh} />}
+        {data?.invited === false && <BrandInviteOnly />}
+        {!isLoading && !brand && !error && data?.invited !== false && <BrandSetupForm brand={null} onSaved={refresh} />}
         {brand && (
           <Tabs defaultValue="shop">
             <TabsList className="flex h-auto flex-wrap gap-1 rounded-2xl border border-white/[0.09] bg-white/[0.04] p-1.5">
