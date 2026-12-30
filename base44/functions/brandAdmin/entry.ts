@@ -1,13 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { sha256, newApiKey, SHOP_RE, publicBrand, monthStartIso } from '../../shared/brand.ts';
 import { isInvited, listInvites, addInvite, removeInvite } from '../../shared/brandInvite.ts';
-import { encryptToken, decryptToken } from '../../shared/tokenCrypto.ts';
+import { encryptToken } from '../../shared/tokenCrypto.ts';
+import { requestShopToken, getShopToken } from '../../shared/shopify.ts';
 
 const API_VERSION = '2024-10';
 
 async function shopifyGet(url: string, token: string) {
   const r = await fetch(url, { headers: { 'X-Shopify-Access-Token': token }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`Shopify a répondu ${r.status}. Vérifiez le domaine et le jeton (droit read_products).`);
+  if (!r.ok) throw new Error(`Shopify a répondu ${r.status}. Vérifiez que l'application Shopify a le droit read_products.`);
   return r;
 }
 
@@ -18,7 +19,7 @@ async function syncCatalog(db: any, brand: any) {
     const storeUrl = (brand.store_url || base).replace(/\/$/, '');
     const products: any[] = [];
     let url: string | null = `${base}/admin/api/${API_VERSION}/products.json?limit=250&status=active`;
-    const token = await decryptToken(brand.shop_token);
+    const token = await getShopToken(brand);
     while (url && products.length < 2000) {
       const r = await shopifyGet(url, token);
       const j = await r.json();
@@ -168,18 +169,23 @@ export default async function (req: Request) {
 
     if (action === 'connect') {
       let domain = String(body.shopDomain || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
-      const token = String(body.token || '').trim();
+      const clientId = String(body.clientId || '').trim();
+      const clientSecret = String(body.clientSecret || '').trim();
       if (!SHOP_RE.test(domain)) return Response.json({ error: 'Domaine invalide (format : maboutique.myshopify.com)' }, { status: 400 });
-      if (token.length < 10 || token.length > 200) return Response.json({ error: 'Jeton Admin API invalide' }, { status: 400 });
+      if ([clientId, clientSecret].some((v) => v.length < 10 || v.length > 200)) {
+        return Response.json({ error: 'Client ID ou secret invalide' }, { status: 400 });
+      }
       let storeUrl = String(body.storeUrl || '').trim();
       if (storeUrl && !/^https:\/\/[^\s/]+$/.test(storeUrl.replace(/\/$/, ''))) {
         return Response.json({ error: 'URL publique invalide (ex : https://www.mamarque.com)' }, { status: 400 });
       }
-      const shopRes = await shopifyGet(`https://${domain}/admin/api/${API_VERSION}/shop.json`, token).catch((e) => e);
+      const shopRes = await requestShopToken(domain, clientId, clientSecret)
+        .then((token) => shopifyGet(`https://${domain}/admin/api/${API_VERSION}/shop.json`, token))
+        .catch((e) => e);
       if (shopRes instanceof Error) return Response.json({ error: shopRes.message }, { status: 400 });
       const shop = (await shopRes.json()).shop || {};
       brand = await db.Brand.update(brand.id, {
-        shop_domain: domain, shop_token: await encryptToken(token), store_url: storeUrl.replace(/\/$/, ''), currency: shop.currency || '', platform: 'shopify',
+        shop_domain: domain, shop_client_id: clientId, shop_token: await encryptToken(clientSecret), store_url: storeUrl.replace(/\/$/, ''), currency: shop.currency || '', platform: 'shopify',
       });
       brand = await syncCatalog(db, brand);
       return Response.json({ brand: publicBrand(brand) });

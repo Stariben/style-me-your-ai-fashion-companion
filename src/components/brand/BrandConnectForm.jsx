@@ -4,16 +4,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from '@/components/ui/use-toast';
 import { brandAdmin, notifyError } from '@/lib/brandAdmin';
+import ShopifyHelp from '@/components/brand/ShopifyHelp';
 
 const FIELD = 'h-11 rounded-xl border-white/12 bg-white/[0.04] text-[15px] focus-visible:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary/30';
 
 export default function BrandConnectForm({ brand, onDone }) {
   const [shopDomain, setShopDomain] = useState(brand.shop_domain || '');
   const [storeUrl, setStoreUrl] = useState(brand.store_url || '');
-  const [token, setToken] = useState('');
+  const [clientId, setClientId] = useState('');
+  const [clientSecret, setClientSecret] = useState('');
   const connect = useMutation({
-    mutationFn: () => brandAdmin('connect', { shopDomain, storeUrl, token }),
-    onSuccess: () => { setToken(''); toast({ title: 'Boutique connectée, catalogue importé' }); onDone(); },
+    mutationFn: () => brandAdmin('connect', { shopDomain, storeUrl, clientId, clientSecret }),
+    onSuccess: () => { setClientSecret(''); toast({ title: 'Boutique connectée, catalogue importé' }); onDone(); },
     onError: notifyError(toast),
   });
 
@@ -37,11 +39,13 @@ export default function BrandConnectForm({ brand, onDone }) {
         <p className="text-xs text-muted-foreground">Utilisée pour les liens d'achat vers vos fiches produit.</p>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="shop-token" className="text-[13px] text-muted-foreground">Jeton Admin API</Label>
-        <Input id="shop-token" className={FIELD} type="password" autoComplete="off" placeholder={brand.shop_connected ? '•••••••• (saisir pour remplacer)' : 'shpat_...'} value={token} onChange={(e) => setToken(e.target.value)} required />
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Dans Shopify : Paramètres, Applications, Développer des applications. Créez une application avec le droit « read_products », installez-la, puis copiez le jeton. Il est stocké côté serveur uniquement.
-        </p>
+        <Label htmlFor="shop-client-id" className="text-[13px] text-muted-foreground">Client ID</Label>
+        <Input id="shop-client-id" className={FIELD} autoComplete="off" value={clientId} onChange={(e) => setClientId(e.target.value)} required />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="shop-client-secret" className="text-[13px] text-muted-foreground">Secret client</Label>
+        <Input id="shop-client-secret" className={FIELD} type="password" autoComplete="off" placeholder={brand.shop_connected ? '•••••••• (saisir pour remplacer)' : ''} value={clientSecret} onChange={(e) => setClientSecret(e.target.value)} required />
+        <ShopifyHelp />
       </div>
       <button type="submit" disabled={connect.isPending} className="btn-aurora w-full !rounded-xl !py-3 !text-[15px] disabled:opacity-40">
         {connect.isPending ? 'Connexion et import...' : brand.shop_connected ? 'Reconnecter et synchroniser' : 'Connecter ma boutique'}

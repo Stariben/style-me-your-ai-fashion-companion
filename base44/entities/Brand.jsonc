@@ -27,9 +27,13 @@
       "type": "string",
       "title": "Currency"
     },
+    "shop_client_id": {
+      "type": "string",
+      "title": "Shopify app client ID"
+    },
     "shop_token": {
       "type": "string",
-      "title": "Shop Admin API token (server only)"
+      "title": "Encrypted Shopify client secret, or legacy Admin API token (server only)"
     },
     "sync_status": {
       "type": "string",
