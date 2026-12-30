@@ -25,7 +25,12 @@ export default async function (req: Request) {
     if (body.action === 'tryon') {
       const photo = String(body.photo || '');
       if (body.consent !== true || !photo.startsWith('data:')) return Response.json({ error: 'bad_image' }, { status: 400 });
-      const ip = req.headers.get('cf-connecting-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+      // Only the edge-set header is trusted: X-Forwarded-For can be forged by the caller
+      const ip = req.headers.get('cf-connecting-ip');
+      if (!ip) {
+        console.error('widget tryon refused: cf-connecting-ip header missing');
+        return Response.json({ error: 'too_many' }, { status: 429 });
+      }
       const r = await runTryOn(base44, brand, String(body.productId || ''), photo, await sha256(`${brand.id}:${ip}`));
       if (r.code === 'done') return Response.json({ resultUrl: r.resultUrl });
       return Response.json({ error: r.code }, { status: r.httpStatus });
