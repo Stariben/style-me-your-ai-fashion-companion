@@ -18,7 +18,7 @@ export default async function (req: Request): Promise<Response> {
       contact_name: clean(body.contact_name, 80),
       email: clean(body.email, 200).toLowerCase(),
       website: clean(body.website, 200),
-      platform: body.platform === 'other' ? 'other' : 'shopify',
+      platform: ['woocommerce', 'prestashop', 'other'].includes(body.platform) ? body.platform : 'shopify',
       message: clean(body.message, 1000),
     };
     if (!data.brand_name || !data.contact_name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {

@@ -1,8 +1,8 @@
-import { decryptToken } from './tokenCrypto.ts';
+const API_VERSION = '2024-10';
 
 // Client credentials grant: Shopify returns an Admin API token valid 24 hours, so one is requested per sync.
 // shopDomain must already match SHOP_RE.
-export async function requestShopToken(shopDomain: string, clientId: string, clientSecret: string): Promise<string> {
+async function requestShopToken(shopDomain: string, clientId: string, clientSecret: string): Promise<string> {
   const r = await fetch(`https://${shopDomain}/admin/oauth/access_token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
@@ -16,8 +16,41 @@ export async function requestShopToken(shopDomain: string, clientId: string, cli
   return token;
 }
 
-// shop_token holds the encrypted client secret; brands connected before have no client ID and hold a permanent token.
-export async function getShopToken(brand: any): Promise<string> {
-  const secret = await decryptToken(brand.shop_token);
-  return brand.shop_client_id ? requestShopToken(brand.shop_domain, brand.shop_client_id, secret) : secret;
+async function shopifyGet(url: string, token: string) {
+  const r = await fetch(url, { headers: { 'X-Shopify-Access-Token': token }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`Shopify a répondu ${r.status}. Vérifiez que l'application Shopify a le droit read_products.`);
+  return r;
+}
+
+// Brands connected before the client ID existed hold a permanent Admin API token instead of a secret.
+export async function fetchShopifyProducts(shopDomain: string, storeUrl: string, clientId: string, secret: string) {
+  const token = clientId ? await requestShopToken(shopDomain, clientId, secret) : secret;
+  const base = `https://${shopDomain}`;
+  const api = `${base}/admin/api/${API_VERSION}`;
+  const currency = String((await (await shopifyGet(`${api}/shop.json`, token)).json()).shop?.currency || '');
+
+  const products: any[] = [];
+  let url: string | null = `${api}/products.json?limit=250&status=active`;
+  while (url && products.length < 2000) {
+    const r = await shopifyGet(url, token);
+    products.push(...((await r.json()).products || []));
+    const m = (r.headers.get('link') || '').match(/<([^>]+)>;\s*rel="next"/);
+    url = m && m[1].startsWith(base + '/') ? m[1] : null;
+  }
+  return {
+    currency,
+    items: products.map((p) => {
+      const variants = (p.variants || []).map((v: any) => ({ id: String(v.id), title: v.title, price: v.price, sku: v.sku || '' }));
+      const prices = variants.map((v: any) => parseFloat(v.price)).filter((n: number) => !isNaN(n));
+      return {
+        external_id: String(p.id),
+        title: p.title,
+        images: (p.images || []).map((i: any) => i.src),
+        price: prices.length ? Math.min(...prices) : 0,
+        product_url: `${storeUrl || base}/products/${p.handle}`,
+        available: p.status === 'active',
+        variants,
+      };
+    }),
+  };
 }

@@ -23,10 +23,14 @@
       "title": "Platform",
       "enum": [
         "shopify",
+        "woocommerce",
+        "prestashop",
         "other"
       ],
       "enumColors": [
         "green",
+        "purple",
+        "pink",
         "gray"
       ],
       "default": "shopify"

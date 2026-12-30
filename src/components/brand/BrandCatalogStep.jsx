@@ -43,9 +43,13 @@ export default function BrandCatalogStep({ brand, onSynced }) {
           </p>
           {brand.sync_error && <p className="mt-1 text-xs text-destructive">{brand.sync_error}</p>}
         </div>
-        <button onClick={() => sync.mutate()} disabled={sync.isPending} className="login-aurora flex items-center gap-2 !py-2.5 !text-sm disabled:opacity-40">
-          <RefreshCw className={`h-4 w-4 ${sync.isPending ? 'animate-spin' : ''}`} /> Synchroniser
-        </button>
+        {brand.platform === 'csv' ? (
+          <p className="text-xs text-muted-foreground">Pour mettre à jour, importez un nouveau fichier à l'étape 1.</p>
+        ) : (
+          <button onClick={() => sync.mutate()} disabled={sync.isPending} className="login-aurora flex items-center gap-2 !py-2.5 !text-sm disabled:opacity-40">
+            <RefreshCw className={`h-4 w-4 ${sync.isPending ? 'animate-spin' : ''}`} /> Synchroniser
+          </button>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
         {products.map((p) => (

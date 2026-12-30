@@ -30,7 +30,7 @@ export default function BrandDemoRequests() {
             <p className="font-semibold">{item.brand_name} · {item.contact_name}</p>
             <a href={`mailto:${item.email}`} className="text-primary underline">{item.email}</a>
             <p className="text-xs text-muted-foreground">
-              {new Date(item.created_date).toLocaleDateString('fr-FR')} · {item.platform === 'shopify' ? 'Shopify' : 'Autre'} {item.website}
+              {new Date(item.created_date).toLocaleDateString('fr-FR')} · {{ shopify: 'Shopify', woocommerce: 'WooCommerce', prestashop: 'PrestaShop' }[item.platform] || 'Autre'} {item.website}
             </p>
             {item.message && <p className="mt-2 text-muted-foreground">{item.message}</p>}
           </div>

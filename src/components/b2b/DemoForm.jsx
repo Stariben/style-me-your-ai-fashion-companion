@@ -55,6 +55,8 @@ export default function DemoForm() {
         Plateforme e-commerce
         <select value={form.platform} onChange={set('platform')} className={`${BOX} block`}>
           <option value="shopify" className="bg-card">Shopify</option>
+          <option value="woocommerce" className="bg-card">WooCommerce (WordPress)</option>
+          <option value="prestashop" className="bg-card">PrestaShop</option>
           <option value="other" className="bg-card">Autre</option>
         </select>
       </label>

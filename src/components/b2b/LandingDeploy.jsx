@@ -1,6 +1,6 @@
 const MODES = [
   ['Module à intégrer', 'Copiez le code fourni dans votre site : le widget s’affiche dans vos pages.'],
-  ['Catalogue Shopify', 'Connectez votre boutique Shopify pour importer vos produits.'],
+  ['Votre catalogue', 'Connectez Shopify, WooCommerce ou PrestaShop, ou importez vos produits par fichier CSV.'],
   ['Accès API', 'Pour vos équipes techniques, avec une clé propre à votre marque.'],
 ];
 

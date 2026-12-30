@@ -1,67 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { sha256, newApiKey, SHOP_RE, publicBrand, monthStartIso } from '../../shared/brand.ts';
+import { sha256, newApiKey, publicBrand, monthStartIso } from '../../shared/brand.ts';
 import { isInvited, listInvites, addInvite, removeInvite } from '../../shared/brandInvite.ts';
-import { encryptToken } from '../../shared/tokenCrypto.ts';
-import { requestShopToken, getShopToken } from '../../shared/shopify.ts';
-
-const API_VERSION = '2024-10';
-
-async function shopifyGet(url: string, token: string) {
-  const r = await fetch(url, { headers: { 'X-Shopify-Access-Token': token }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`Shopify a répondu ${r.status}. Vérifiez que l'application Shopify a le droit read_products.`);
-  return r;
-}
-
-async function syncCatalog(db: any, brand: any) {
-  await db.Brand.update(brand.id, { sync_status: 'syncing', sync_error: '' });
-  try {
-    const base = `https://${brand.shop_domain}`;
-    const storeUrl = (brand.store_url || base).replace(/\/$/, '');
-    const products: any[] = [];
-    let url: string | null = `${base}/admin/api/${API_VERSION}/products.json?limit=250&status=active`;
-    const token = await getShopToken(brand);
-    while (url && products.length < 2000) {
-      const r = await shopifyGet(url, token);
-      const j = await r.json();
-      products.push(...(j.products || []));
-      const m = (r.headers.get('link') || '').match(/<([^>]+)>;\s*rel="next"/);
-      url = m && m[1].startsWith(base + '/') ? m[1] : null;
-    }
-    const rows = products
-      .filter((p) => p.images?.length)
-      .map((p) => {
-        const variants = (p.variants || []).map((v: any) => ({ id: String(v.id), title: v.title, price: v.price, sku: v.sku || '' }));
-        const prices = variants.map((v: any) => parseFloat(v.price)).filter((n: number) => !isNaN(n));
-        return {
-          brand_id: brand.id,
-          external_id: String(p.id),
-          title: String(p.title || '').slice(0, 200),
-          image_url: p.images[0].src,
-          images: p.images.slice(0, 5).map((i: any) => i.src),
-          price: prices.length ? Math.min(...prices) : 0,
-          currency: brand.currency || '',
-          product_url: `${storeUrl}/products/${p.handle}`,
-          available: p.status === 'active',
-          variants_json: JSON.stringify(variants).slice(0, 20000),
-        };
-      });
-
-    const old = await db.BrandProduct.filter({ brand_id: brand.id }, { limit: 5000 });
-    const oldIds = old.items.map((o: any) => o.id);
-    for (let i = 0; i < rows.length; i += 100) await db.BrandProduct.bulkCreate(rows.slice(i, i + 100));
-    for (let i = 0; i < oldIds.length; i += 200) await db.BrandProduct.deleteMany({ id: { $in: oldIds.slice(i, i + 200) } });
-
-    return await db.Brand.update(brand.id, {
-      sync_status: rows.length ? 'ok' : 'empty',
-      sync_error: '',
-      product_count: rows.length,
-      last_synced_at: new Date().toISOString(),
-    });
-  } catch (e) {
-    console.error('syncCatalog failed:', e.message);
-    return await db.Brand.update(brand.id, { sync_status: 'error', sync_error: String(e.message).slice(0, 300) });
-  }
-}
+import { syncCatalog } from '../../shared/catalog.ts';
+import { connectShop, importCsv } from '../../shared/connectShop.ts';
 
 export default async function (req: Request) {
   try {
@@ -83,7 +24,7 @@ export default async function (req: Request) {
         return Response.json({
           invites: await listInvites(db),
           brands: items.map((b: any) => ({
-            id: b.id, name: b.name, shop_domain: b.shop_domain || '', product_count: b.product_count || 0,
+            id: b.id, name: b.name, shop_domain: b.platform === 'csv' ? 'Import CSV' : b.shop_domain || '', product_count: b.product_count || 0,
             approval_status: b.approval_status || 'pending', has_key: !!b.api_key_hash, created_date: b.created_date,
           })),
         });
@@ -167,27 +108,13 @@ export default async function (req: Request) {
       return Response.json({ brand: publicBrand(brand), usage: { used, quota: brand.monthly_quota ?? 100 } });
     }
 
-    if (action === 'connect') {
-      let domain = String(body.shopDomain || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
-      const clientId = String(body.clientId || '').trim();
-      const clientSecret = String(body.clientSecret || '').trim();
-      if (!SHOP_RE.test(domain)) return Response.json({ error: 'Domaine invalide (format : maboutique.myshopify.com)' }, { status: 400 });
-      if ([clientId, clientSecret].some((v) => v.length < 10 || v.length > 200)) {
-        return Response.json({ error: 'Client ID ou secret invalide' }, { status: 400 });
+    if (action === 'connect' || action === 'importCsv') {
+      try {
+        brand = action === 'connect' ? await connectShop(db, brand, body) : await importCsv(db, brand, body.csv);
+      } catch (e) {
+        console.error(`${action} failed:`, e.message);
+        return Response.json({ error: String(e.message).slice(0, 300) }, { status: 400 });
       }
-      let storeUrl = String(body.storeUrl || '').trim();
-      if (storeUrl && !/^https:\/\/[^\s/]+$/.test(storeUrl.replace(/\/$/, ''))) {
-        return Response.json({ error: 'URL publique invalide (ex : https://www.mamarque.com)' }, { status: 400 });
-      }
-      const shopRes = await requestShopToken(domain, clientId, clientSecret)
-        .then((token) => shopifyGet(`https://${domain}/admin/api/${API_VERSION}/shop.json`, token))
-        .catch((e) => e);
-      if (shopRes instanceof Error) return Response.json({ error: shopRes.message }, { status: 400 });
-      const shop = (await shopRes.json()).shop || {};
-      brand = await db.Brand.update(brand.id, {
-        shop_domain: domain, shop_client_id: clientId, shop_token: await encryptToken(clientSecret), store_url: storeUrl.replace(/\/$/, ''), currency: shop.currency || '', platform: 'shopify',
-      });
-      brand = await syncCatalog(db, brand);
       return Response.json({ brand: publicBrand(brand) });
     }
 

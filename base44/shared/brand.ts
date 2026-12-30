@@ -30,7 +30,7 @@ export function publicBrand(b: any) {
     retention_days: b.retention_days ?? 30,
     api_key_prefix: b.api_key_prefix || '',
     key_created_at: b.key_created_at || '',
-    shop_connected: !!b.shop_token,
+    shop_connected: b.platform === 'csv' ? b.product_count > 0 : !!b.shop_token,
     has_key: !!b.api_key_hash,
     approval_status: b.approval_status || 'pending',
     widget_key: b.widget_key || '',
