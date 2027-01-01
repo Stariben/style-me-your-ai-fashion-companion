@@ -1,10 +1,6 @@
-// B2B terms and privacy policy. French and English here, other languages in ./legal/.
-// When the terms change, update every language and bump TERMS_VERSION in base44/shared/termsConsent.ts.
-import { toSections } from './legal/toSections';
-import es from './legal/es';
-import pt from './legal/pt';
-import ru from './legal/ru';
-import zh from './legal/zh';
+// B2B terms and privacy policy, in French and English.
+// When the terms change, update both languages and bump TERMS_VERSION in base44/shared/termsConsent.ts.
+const toSections = (rows) => rows.map(([title, content], i) => ({ title: `${i + 1}. ${title}`, content }));
 
 const DOCS = {
   fr: {
@@ -85,6 +81,4 @@ const DOCS = {
   },
 };
 
-Object.assign(DOCS, { es, pt, ru, zh });
-
-export const legalDocs = (lang) => DOCS[lang] || DOCS.en;
+export const legalDocs = (lang) => DOCS[lang === 'fr' ? 'fr' : 'en'];

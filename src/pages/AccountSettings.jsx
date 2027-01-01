@@ -43,7 +43,7 @@ export default function AccountSettings() {
     }
   };
 
-  const brandLabels = { fr: 'Espace marques', en: 'Brand space', es: 'Espacio de marcas', ru: 'Кабинет брендов', zh: '品牌专区', pt: 'Espaço de marcas' };
+  const brandLabels = { fr: 'Espace marques', en: 'Brand space' };
 
   const menuItems = [
     ...(hasBrandAccess ? [{ icon: Store, label: brandLabels[lang] || brandLabels.fr, onClick: () => navigate('/brand') }] : []),

@@ -5,10 +5,6 @@ import { useLang, translations } from '@/lib/i18n';
 const LANGUAGES = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'es', label: 'Español', flag: '🇪🇸' },
-  { code: 'ru', label: 'Русский', flag: '🇷🇺' },
-  { code: 'zh', label: '中文', flag: '🇨🇳' },
-  { code: 'pt', label: 'Português', flag: '🇧🇷' },
 ];
 
 export default function LanguagePicker() {
