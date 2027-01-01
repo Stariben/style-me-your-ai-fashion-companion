@@ -26,6 +26,7 @@ import { LangProvider } from '@/lib/i18n';
 import LanguagePicker from '@/components/LanguagePicker';
 import TermsConsentModal from '@/components/TermsConsentModal';
 import EmbedTryOn from './pages/EmbedTryOn';
+import EmbedMissingKey from './pages/EmbedMissingKey';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -65,6 +66,10 @@ const AuthenticatedApp = () => {
 
           {/* Home — public B2B landing page */}
           <Route path="/" element={<PageTransition><BrandLanding /></PageTransition>} />
+
+          {/* Widget address opened without a brand key */}
+          <Route path="/embed" element={<EmbedMissingKey />} />
+          <Route path="/EmbedTryOn" element={<EmbedMissingKey />} />
 
           {/* Public support pages */}
           <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
