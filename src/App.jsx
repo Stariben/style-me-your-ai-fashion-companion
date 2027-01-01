@@ -27,6 +27,7 @@ import LanguagePicker from '@/components/LanguagePicker';
 import TermsConsentModal from '@/components/TermsConsentModal';
 import EmbedTryOn from './pages/EmbedTryOn';
 import EmbedMissingKey from './pages/EmbedMissingKey';
+import { PAGE_ALIASES } from '@/lib/pageAliases';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -67,8 +68,10 @@ const AuthenticatedApp = () => {
           {/* Home — public B2B landing page */}
           <Route path="/" element={<PageTransition><BrandLanding /></PageTransition>} />
 
-          {/* Page-name address of the brand space */}
-          <Route path="/BrandDashboard" element={<Navigate to="/brand" replace />} />
+          {/* Page-name addresses */}
+          {Object.entries(PAGE_ALIASES).map(([from, to]) => (
+            <Route key={from} path={from} caseSensitive element={<Navigate to={to} replace />} />
+          ))}
 
           {/* Widget address opened without a brand key */}
           <Route path="/embed" element={<EmbedMissingKey />} />
