@@ -11,7 +11,7 @@ export default function WidgetPreview() {
           <span className="ml-3 text-[11px] text-muted-foreground">votre-boutique.com</span>
         </div>
         <img src={PHOTO} alt="Exemple d'article porté" className="aspect-[4/5] w-full rounded-2xl object-cover" />
-        <div className="btn-aurora mt-3 w-full !py-3.5 !text-sm" aria-hidden="true">Essayer sur ma photo</div>
+        <a href="#demo" className="btn-aurora mt-3 w-full !py-3.5 !text-sm">Essayer sur ma photo</a>
       </div>
       <figcaption className="mt-3 text-center text-xs text-muted-foreground">Aperçu illustratif du widget</figcaption>
     </figure>
