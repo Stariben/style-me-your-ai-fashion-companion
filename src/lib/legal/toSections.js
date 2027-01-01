@@ -1,0 +1,1 @@
+export const toSections = (rows) => rows.map(([title, content], i) => ({ title: `${i + 1}. ${title}`, content }));
