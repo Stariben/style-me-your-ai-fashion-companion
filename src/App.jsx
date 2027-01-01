@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { AnimatePresence } from 'framer-motion';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import LoginRedirect from '@/components/LoginRedirect';
 import { NavigationProvider } from '@/lib/NavigationContext';
 import PageNotFound from './lib/PageNotFound';
@@ -66,6 +66,9 @@ const AuthenticatedApp = () => {
 
           {/* Home — public B2B landing page */}
           <Route path="/" element={<PageTransition><BrandLanding /></PageTransition>} />
+
+          {/* Page-name address of the brand space */}
+          <Route path="/BrandDashboard" element={<Navigate to="/brand" replace />} />
 
           {/* Widget address opened without a brand key */}
           <Route path="/embed" element={<EmbedMissingKey />} />
