@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@babel/core": "^7.29.7",
-    "@base44/sdk": "^0.8.77",
+    "@base44/sdk": "^0.8.78",
     "@base44/vite-plugin": "^1.0.57",
     "@humanfs/node": "^0.16.8",
     "@radix-ui/react-accordion": "^1.2.3",
